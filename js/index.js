@@ -399,6 +399,15 @@ function initSearch(form) {
         passengerCount === 1 ? "" : "s"
       }.`,
     );
+
+    const searchUrl = new URL("./pages/search.html", window.location.href);
+    searchUrl.search = new URLSearchParams({
+      from,
+      to,
+      date: dateInput.value,
+      passengers: String(passengerCount),
+    }).toString();
+    window.location.assign(searchUrl);
   });
 }
 

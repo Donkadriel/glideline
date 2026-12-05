@@ -156,9 +156,9 @@ body {
 .site-header {
   display: flex;
   align-items: center;
-  gap: var(--space-7);
+  gap: var(--space-5);
   min-height: 5rem;
-  padding: var(--space-3) var(--page-gutter) var(--space-3) var(--header-gutter-start);
+  padding: var(--space-3) 4rem var(--space-3) var(--header-gutter-start);
   background-color: var(--color-white);
 }
 .brand {
@@ -184,7 +184,7 @@ body {
 
 .brand__name {
   font: var(--font-h2);
-  line-height: 1.1;
+  line-height: 1;
   letter-spacing: -0.02em;
   color: var(--color-navy);
 }
@@ -198,15 +198,15 @@ body {
 .main-nav__list {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 1.25rem;
 }
 
 .main-nav__link {
   display: inline-flex;
   align-items: center;
- gap: var(--space-1);
-  padding: var(--space-3) var(--space-4);
-  font: var(--font-small);
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-4);
+  font: 400 1.125rem/1.5rem var(--font-family);
   color: var(--color-navy);
   white-space: nowrap;
   border-radius: var(--radius-pill);
@@ -405,7 +405,7 @@ body {
 }
 
 .routes__body {
-  padding: 0.625rem var(--page-gutter) var(--space-7);
+  padding: 0.625rem var(--page-gutter) 2.125rem;
   background-color: var(--color-page-bg);
 }
 
@@ -524,6 +524,23 @@ body {
   background-size: 100% 100%;
 }
 
+.site-footer__nav {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  padding: 3.5rem var(--page-gutter) 1rem;
+}
+.site-footer__nav a {
+  color: var(--color-navy);
+  font: var(--font-small);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.site-footer__nav a:hover { color: var(--color-blue); }
+
 
 
 /* === Responsive: tablet (<= 1100px) === */
@@ -537,6 +554,7 @@ body {
   .site-header {
     flex-wrap: wrap;
     gap: var(--space-3) var(--space-5);
+    padding-right: var(--page-gutter);
   }
 
   .main-nav {
@@ -607,3 +625,6 @@ body {
     display: none;
   }
 }
+
+@media (max-width: 1350px) { .site-header { flex-wrap: wrap; gap: .5rem 1rem; } .main-nav { order: 3; flex: 1 0 100%; overflow-x: auto; } .main-nav__list { justify-content: center; } }
+@media (max-width: 700px) { .main-nav__list { justify-content: flex-start; } .site-header { padding-inline: var(--page-gutter); } }

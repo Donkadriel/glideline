@@ -1,0 +1,330 @@
+/* === Shared site chrome: tokens, navbar, footer === */
+/* Reused from the existing Trip and Search page implementations. */
+
+/* === Reset === */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* === Design tokens === */
+:root {
+  /* Colors */
+  --color-blue: #1687de;          /* Buttons, active tabs, links */
+  --color-blue-hover: color-mix(in srgb, var(--color-blue) 88%, black);
+  --color-navy: #02274a;          /* Headings, dark sections */
+  --color-deep-blue: #063463;     /* Footer, dark banners */
+  --color-light-blue: #e3edf9;    /* Soft backgrounds */
+  --color-pale-blue: #cadef3;     /* Borders, dividers */
+  --color-page-bg: #f3f7fe;       /* Behind cards */
+  --color-grey-text: #475667;     /* Small and secondary text */
+  --color-white: #ffffff;         /* Cards, text on dark */
+  --color-delayed: #f5b21b;       /* Delayed badges */
+  --color-cancelled: #c2410c;     /* Cancelled trips */
+  --color-notification: var(--color-cancelled);
+  --color-placeholder: #c9ced6;   /* Gray image placeholders */
+
+  /* Typography: weight size/line-height family */
+  --font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-h1: 700 3.5rem/4rem var(--font-family);           /* 56/64 Bold */
+  --font-h2: 700 2.25rem/2.75rem var(--font-family);       /* 36/44 Bold */
+  --font-h3: 600 1.5rem/2rem var(--font-family);           /* 24/32 SemiBold */
+  --font-body: 400 1.125rem/1.75rem var(--font-family);    /* 18/28 Regular */
+  --font-small: 400 1rem/1.5rem var(--font-family);        /* 16/24 Regular */
+  --font-button: 700 1.125rem/1.5rem var(--font-family);   /* 18/24 Bold */
+  --font-caption: 500 0.875rem/1.25rem var(--font-family); /* 14/20 Medium */
+
+  /* Spacing (4px scale) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 5rem;
+
+  /* Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --page-gutter: var(--space-7);
+  --header-gutter-start: calc(var(--page-gutter) + var(--space-6));
+  --control-size: 3rem;
+}
+
+/* === Base === */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font: var(--font-body);
+  color: var(--color-navy);
+  background-color: var(--color-white);
+}
+
+main {
+  flex: 1;
+}
+
+.page-main {
+  background-color: var(--color-page-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+/* === Shared components === */
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.icon--sm { width: 1rem;   height: 1rem; }
+.icon--md { width: 1.5rem; height: 1.5rem; }
+
+.placeholder {
+  background-color: var(--color-placeholder);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* === Header === */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-7);
+  min-height: 5rem;
+  padding: var(--space-3) var(--page-gutter) var(--space-3) var(--header-gutter-start);
+  background-color: var(--color-white);
+}
+
+.brand {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.placeholder--logo {
+  width: 3.75rem;
+  height: 2.5rem;
+  background-image: url("../icons/logo.png");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand__name {
+  font: var(--font-h2);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-navy);
+}
+
+.brand__tagline {
+  font: var(--font-caption);
+  color: var(--color-grey-text);
+}
+
+.main-nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.main-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  font: var(--font-small);
+  color: var(--color-navy);
+  white-space: nowrap;
+  border-radius: var(--radius-pill);
+}
+
+.main-nav__link--active {
+  padding-inline: var(--space-5);
+  color: var(--color-white);
+  background-color: var(--color-blue);
+}
+
+.main-nav__link:not(.main-nav__link--active):hover {
+  color: var(--color-blue);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-left: auto;
+}
+
+.icon-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--control-size);
+  height: var(--control-size);
+  background-color: var(--color-light-blue);
+  border-radius: 50%;
+}
+
+/* Small "unread" dot; positioned over the bell icon */
+.icon-button__dot {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.625rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--color-notification);
+  border-radius: 50%;
+}
+
+.user-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--control-size);
+  padding: 0 var(--space-3) 0 var(--space-1);
+  font: var(--font-button);
+  color: var(--color-navy);
+  background-color: var(--color-light-blue);
+  border-radius: var(--radius-pill);
+}
+
+.user-menu__avatar {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: var(--color-blue);
+  border-radius: 50%;
+}
+
+/* === Footer (decorative curved band) === */
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  min-height: 8rem;
+  background-color: var(--color-page-bg);
+  background-image: url("../img/footer_background.png");
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 100%;
+}
+
+.site-footer__nav {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  padding: 3.5rem var(--page-gutter) 1rem;
+}
+
+.site-footer__nav a,
+.page-flow a {
+  color: var(--color-navy);
+  font: var(--font-small);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.site-footer__nav a:hover,
+.page-flow a:hover {
+  color: var(--color-blue);
+}
+
+.page-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-block: var(--space-5);
+}
+
+/* === Responsive: tablet (<= 1100px) === */
+@media (max-width: 1100px) {
+  :root {
+    --page-gutter: var(--space-5);
+    --header-gutter-start: var(--page-gutter);
+  }
+
+  .site-header {
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+    padding-right: var(--page-gutter);
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+  }
+}
+
+/* === Responsive: mobile (<= 640px) === */
+@media (max-width: 640px) {
+  :root {
+    --page-gutter: var(--space-4);
+    --font-h2: 700 1.75rem/2.25rem var(--font-family);
+    --font-button: 700 1rem/1.5rem var(--font-family);
+  }
+
+  .site-footer {
+    min-height: 5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-menu__name {
+    display: none;
+  }
+}

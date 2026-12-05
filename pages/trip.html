@@ -14,7 +14,7 @@
 <body>
 
   <header class="site-header">
-     <a class="brand" href="#" aria-label="GlideLine home">
+     <a class="brand" href="../index.html" aria-label="GlideLine home">
       <div class="placeholder placeholder--logo" role="img" aria-label="GlideLine logo"></div>
       <div class="brand__text">
         <span class="brand__name">GlideLine</span>
@@ -25,10 +25,10 @@
     <nav class="main-nav" aria-label="Main navigation">
       <ul class="main-nav__list">
         <li><a class="main-nav__link" href="../index.html">Home</a></li>
-        <li><a class="main-nav__link main-nav__link--active" href="#" aria-current="page">Book a trip</a></li>
-        <li><a class="main-nav__link" href="#">Track Journey</a></li>
-        <li><a class="main-nav__link" href="#">Help &amp; Support</a></li>
-        <li><a class="main-nav__link" href="#">Operator Dashboard</a></li>
+        <li><a class="main-nav__link main-nav__link--active" href="./trip.html" aria-current="page">Book a trip</a></li>
+        <li><a class="main-nav__link" href="./track-journey.html">Track Journey</a></li>
+        <li><a class="main-nav__link" href="./help-support.html">Help &amp; Support</a></li>
+        <li><a class="main-nav__link" href="./operator-dashboard.html">Operator Dashboard</a></li>
       </ul>
     </nav>
 
@@ -54,7 +54,7 @@
         <h1 class="hero__title" id="hero-title">Book a Trip</h1>
         <p class="hero__subtitle">Fast. Safe. Reliable. Across. Nigeria.</p>
 
-        <form class="search" action="#" method="get" aria-label="Search for buses">
+        <form class="search" action="./search.html" method="get" aria-label="Search for buses">
           <div class="field field--from">
             <button type="button" class="field__control">
               <span class="field__icon">
@@ -119,7 +119,7 @@
     <section class="routes" aria-labelledby="routes-title">
       <div class="routes__header">
         <h2 class="routes__title" id="routes-title">Popular Routes</h2>
-        <a class="routes__view-all" href="#">
+        <a class="routes__view-all" href="./search.html">
           View All
           <img src="../icons/chevron_right.png" alt="" class="">
         </a>
@@ -154,11 +154,11 @@
                 </ul>
 
                 <div class="route-card__actions">
-                  <a class="link" href="#">
+                  <a class="link" href="./details.html">
                     View Details<span class="visually-hidden"> for Lagos to Abuja</span>
                     <img src="../icons/chevron_right.png" alt="" class="">
                   </a>
-                  <a class="button button--primary button--md" href="#">
+                  <a class="button button--primary button--md" href="./details.html">
                     <span>Book Now<span class="visually-hidden"> Lagos to Abuja</span></span>
                     <img src="../icons/arrow_right_white.png" alt="" class="">
                   </a>
@@ -193,11 +193,11 @@
                 </ul>
 
                 <div class="route-card__actions">
-                  <a class="link" href="#">
+                  <a class="link" href="./details.html">
                     View Details<span class="visually-hidden"> for Abuja to Lagos</span>
                     <img src="../icons/chevron_right.png" alt="" class="">
                   </a>
-                  <a class="button button--primary button--md" href="#">
+                  <a class="button button--primary button--md" href="./details.html">
                     <span>Book Now<span class="visually-hidden"> Abuja to Lagos</span></span>
                     <img src="../icons/arrow_right_white.png" alt="" class="">
                   </a>
@@ -232,11 +232,11 @@
                 </ul>
 
                 <div class="route-card__actions">
-                  <a class="link" href="#">
+                  <a class="link" href="./details.html">
                     View Details<span class="visually-hidden"> for Lagos to Port Harcourt</span>
                     <img src="../icons/chevron_right.png" alt="" class="">
                   </a>
-                  <a class="button button--primary button--md" href="#">
+                  <a class="button button--primary button--md" href="./details.html">
                     <span>Book Now<span class="visually-hidden"> Lagos to Port Harcourt</span></span>
                     <img src="../icons/arrow_right_white.png" alt="" class="">
                   </a>
@@ -251,6 +251,11 @@
   </main>
 
   <footer class="site-footer">
+    <nav class="site-footer__nav" aria-label="Footer navigation">
+      <a href="../index.html">Home</a><a href="./trip.html">Book a trip</a>
+      <a href="./bookings.html">Bookings</a><a href="./track-journey.html">Track Journey</a>
+      <a href="./help-support.html">Help &amp; Support</a>
+    </nav>
   </footer>
 
 </body>

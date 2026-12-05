@@ -142,9 +142,9 @@ body {
 .site-header {
   display: flex;
   align-items: center;
-  gap: var(--space-7);
+  gap: var(--space-5);
   min-height: 5rem;
-  padding: var(--space-3) var(--page-gutter);
+  padding: var(--space-3) 4rem var(--space-3) var(--page-gutter);
   background-color: var(--color-white);
 }
 
@@ -171,7 +171,7 @@ body {
 
 .brand__name {
   font: var(--font-h2);
-  line-height: 1.1;
+  line-height: 1;
   letter-spacing: -0.02em;
   color: var(--color-navy);
 }
@@ -184,15 +184,15 @@ body {
 .main-nav__list {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 1.25rem;
 }
 
 .main-nav__link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  padding: var(--space-3) var(--space-4);
-  font: var(--font-small);
+  padding: var(--space-2) var(--space-4);
+  font: 400 1.125rem/1.5rem var(--font-family);
   color: var(--color-navy);
   white-space: nowrap;
   border-radius: var(--radius-pill);
@@ -230,6 +230,7 @@ body {
 }
 
 .hero__title {
+  margin-top: 0.875rem;
   font: var(--font-h1);
   letter-spacing: -0.02em;
   color: var(--color-navy);
@@ -244,7 +245,7 @@ body {
 }
 
 .hero__subtitle {
-  margin-top: var(--space-5);
+  margin-top: 1.25rem;
   font: var(--font-body);
   color: var(--color-navy);
 }
@@ -252,7 +253,7 @@ body {
 .hero__badges {
   display: flex;
   flex-wrap: wrap;
-  margin-top: var(--space-5);
+  margin-top: 1.125rem;
 }
 
 .hero__badge {
@@ -282,7 +283,7 @@ body {
 
 /* Tabs */
 .tabs {
-  margin-top: var(--space-3);
+  margin-top: 0.625rem;
   background-color: var(--color-light-blue);
   /* border-radius: var(--radius-md); */
   border-top-left-radius: var(--radius-xl);
@@ -335,7 +336,7 @@ body {
    Search card
    === */
 .search {
-  margin: var(--space-6) var(--page-gutter) 0;
+  margin: 1.875rem var(--page-gutter) 0;
   padding: var(--space-5);
   background-color: var(--color-white);
   border-radius: var(--radius-lg);
@@ -364,10 +365,10 @@ body {
 .field__control {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 0;
   width: 100%;
   height: var(--control-height);
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-4) 0 1.25rem;
   font: var(--font-body);
   color: var(--color-grey-text);
   text-align: left;
@@ -375,6 +376,11 @@ body {
   border: 2px solid var(--color-pale-blue);
   border-radius: var(--radius-md);
   transition: border-color 0.2s ease;
+}
+
+.field__control > img:first-child {
+  flex: none;
+  margin-right: var(--space-3);
 }
 
 .field__control:hover {
@@ -575,7 +581,7 @@ body {
    Why choose us
    === */
 .why {
-  margin: var(--space-7) var(--page-gutter) 0;
+  margin: 2.875rem var(--page-gutter) 0;
 }
 
 .why__title {
@@ -599,8 +605,8 @@ body {
 .why__list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  margin-top: var(--space-6);
-  padding: var(--space-5) var(--space-6);
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-6);
   background-color: var(--color-white);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card);
@@ -617,6 +623,10 @@ body {
 .why__item:first-child {
   padding-left: 0;
   border-left: 0;
+}
+
+.why__item:last-child {
+  padding-right: 0;
 }
 
 .why__item-title {
@@ -637,12 +647,29 @@ body {
   position: relative;
   overflow: hidden;
   min-height: 8rem;
-  margin-top: 4.5rem;
+  margin-top: 4.125rem;
   background-image: url("../img/footer_background.png");
   background-repeat: no-repeat;
   background-position: top center;
   background-size: 100% 100%;
 }
+
+.site-footer__nav {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  padding: 3.5rem var(--page-gutter) 1rem;
+}
+.site-footer__nav a {
+  color: var(--color-navy);
+  font: var(--font-small);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.site-footer__nav a:hover { color: var(--color-blue); }
 
 /* ===
    Responsive: tablet (<= 1100px)
@@ -656,6 +683,7 @@ body {
   .site-header {
     flex-wrap: wrap;
     gap: var(--space-3) var(--space-5);
+    padding-right: var(--page-gutter);
   }
 
   .main-nav {
@@ -789,3 +817,7 @@ body {
     min-height: 6rem;
   }
 }
+
+.nav-chevron { width: .75rem; height: .75rem; object-fit: contain; }
+@media (max-width: 1250px) { .site-header { flex-wrap: wrap; gap: .5rem 1rem; } .main-nav { order: 3; flex: 1 0 100%; overflow-x: auto; } .main-nav__list { justify-content: center; } .site-header__cta { margin-left: auto; } }
+@media (max-width: 700px) { .main-nav__list { justify-content: flex-start; } .site-header { padding-inline: var(--page-gutter); } }

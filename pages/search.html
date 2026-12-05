@@ -26,9 +26,9 @@
       <ul class="main-nav__list">
         <li><a class="main-nav__link" href="../index.html">Home</a></li>
         <li><a class="main-nav__link main-nav__link--active" href="./search.html" aria-current="page">Book a trip</a></li>
-        <li><a class="main-nav__link" href="#">Track Journey</a></li>
-        <li><a class="main-nav__link" href="#">Help &amp; Support</a></li>
-        <li><a class="main-nav__link" href="#">Operator Dashboard</a></li>
+        <li><a class="main-nav__link" href="./track-journey.html">Track Journey</a></li>
+        <li><a class="main-nav__link" href="./help-support.html">Help &amp; Support</a></li>
+        <li><a class="main-nav__link" href="./operator-dashboard.html">Operator Dashboard</a></li>
       </ul>
     </nav>
 
@@ -63,7 +63,7 @@
         <div>
           <h1 class="results__title">Search Results</h1>
           <p class="results__summary">
-            <span class="results__route">Lagos  <img src="../icons/arrow_right_grey.png" alt="to" class="icon icon--sm"> Abuja</span>
+            <span class="results__route">Lagos  <img src="../icons/arrow_right_grey.png" alt="to" class="icon icon--sm display"> Abuja</span>
             <span class="results__dot" aria-hidden="true">&bull;</span>
             <span class="results__date">Thu, 24 Apr</span>
           </p>
@@ -167,13 +167,13 @@
 
               <div class="trip__action">
                 <p class="trip__price">&#8358;15,000</p>
-                <a class="button button--primary trip__cta" href="./trip.html">
+                <a class="button button--primary trip__cta" href="./details.html">
                   Select Seats
                   <img src="../icons/arrow_right_white.png" alt="" class="icon icon--sm">
                 </a>
               </div>
 
-              <a class="trip__chevron" href="./trip.html" aria-label="View ABC Transport trips">
+              <a class="trip__chevron" href="./details.html" aria-label="View ABC Transport trips">
                 <img src="../icons/chevron_right.png" alt="" class="icon icon--sm">
               </a>
             </li>
@@ -201,13 +201,13 @@
 
               <div class="trip__action">
                 <p class="trip__price">&#8358;16,000</p>
-                <a class="button button--primary trip__cta" href="./trip.html">
+                <a class="button button--primary trip__cta" href="./details.html">
                   Select Seats
                   <img src="../icons/arrow_right_white.png" alt="" class="icon icon--sm">
                 </a>
               </div>
 
-              <a class="trip__chevron" href="./trip.html" aria-label="View Peace Mass Transit trips">
+              <a class="trip__chevron" href="./details.html" aria-label="View Peace Mass Transit trips">
                 <img src="../icons/chevron_right.png" alt="" class="icon icon--sm">
               </a>
             </li>
@@ -235,13 +235,13 @@
 
               <div class="trip__action">
                 <p class="trip__price">&#8358;17,000</p>
-                <a class="button button--primary trip__cta" href="./trip.html">
+                <a class="button button--primary trip__cta" href="./details.html">
                   Select Seats
                   <img src="../icons/arrow_right_white.png" alt="" class="icon icon--sm">
                 </a>
               </div>
 
-              <a class="trip__chevron" href="./trip.html" aria-label="View God is Good Motors trips">
+              <a class="trip__chevron" href="./details.html" aria-label="View God is Good Motors trips">
                 <img src="../icons/chevron_right.png" alt="" class="icon icon--sm">
               </a>
             </li>
@@ -256,7 +256,13 @@
     </div>
   </main>
 
-  <footer class="site-footer"></footer>
+  <footer class="site-footer">
+    <nav class="site-footer__nav" aria-label="Footer navigation">
+      <a href="../index.html">Home</a><a href="./trip.html">Book a trip</a>
+      <a href="./bookings.html">Bookings</a><a href="./track-journey.html">Track Journey</a>
+      <a href="./help-support.html">Help &amp; Support</a>
+    </nav>
+  </footer>
 
   <script src="../js/search.js" defer></script>
 
