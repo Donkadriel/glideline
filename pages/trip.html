@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Trip – GlideLine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/trip.css">
+    <link rel="icon" type="image/png" href="../icons/logo.png">
+</head>
+
+<body>
+
+  <header class="site-header">
+     <a class="brand" href="#" aria-label="GlideLine home">
+      <div class="placeholder placeholder--logo" role="img" aria-label="GlideLine logo"></div>
+      <div class="brand__text">
+        <span class="brand__name">GlideLine</span>
+        <span class="brand__tagline">Book. Pay. Track.</span>
+      </div>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul class="main-nav__list">
+        <li><a class="main-nav__link" href="../index.html">Home</a></li>
+        <li><a class="main-nav__link main-nav__link--active" href="#" aria-current="page">Book a trip</a></li>
+        <li><a class="main-nav__link" href="#">Track Journey</a></li>
+        <li><a class="main-nav__link" href="#">Help &amp; Support</a></li>
+        <li><a class="main-nav__link" href="#">Operator Dashboard</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <button type="button" class="icon-button" aria-label="Notifications (you have new notifications)">
+        <img src="../icons/bell.svg" alt="" class="icon icon--md">
+        <span class="icon-button__dot" aria-hidden="true"></span>
+      </button>
+
+      <button type="button" class="user-menu">
+        <span class="user-menu__avatar">
+          <img src="../icons/profile_white.svg" alt="" class="icon">
+        </span>
+        <span class="user-menu__name">Cindy</span>
+        <img src="../icons/chevron_down.png" alt="" class="icon icon--sm">
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <h1 class="hero__title" id="hero-title">Book a Trip</h1>
+        <p class="hero__subtitle">Fast. Safe. Reliable. Across. Nigeria.</p>
+
+        <form class="search" action="#" method="get" aria-label="Search for buses">
+          <div class="field field--from">
+            <button type="button" class="field__control">
+              <span class="field__icon">
+                <img src="../icons/location_marker.png" alt="" class="">
+              </span>
+              <span class="field__text">
+                <span class="field__label">From</span>
+                <span class="field__value">Lagos</span>
+              </span>
+              <img src="../icons/chevron_down.png" alt="" class=" field__chevron">
+            </button>
+          </div>
+
+          <div class="field field--to">
+            <button type="button" class="field__control">
+              <span class="field__icon">
+                <img src="../icons/location_marker.png" alt="" class="">
+              </span>
+              <span class="field__text">
+                <span class="field__label">To</span>
+                <span class="field__value">Abuja</span>
+              </span>
+              <img src="../icons/chevron_down.png" alt="" class=" field__chevron">
+            </button>
+          </div>
+
+          <div class="field field--date">
+            <button type="button" class="field__control">
+              <span class="field__icon">
+                <img src="../icons/calender.png" alt="" class="">
+              </span>
+              <span class="field__text">
+                <span class="field__label">Date</span>
+                <span class="field__value">Tue, 1 Dec 2026</span>
+              </span>
+              <img src="../icons/chevron_down.png" alt="" class=" field__chevron">
+            </button>
+          </div>
+
+          <div class="field field--passengers">
+            <button type="button" class="field__control">
+              <span class="field__icon">
+                <img src="../icons/wheelchair.png" alt="" class="">
+              </span>
+              <span class="field__text">
+                <span class="field__label">Passengers</span>
+                <span class="field__value">1 Passenger</span>
+              </span>
+              <img src="../icons/chevron_down.png" alt="" class=" field__chevron">
+            </button>
+          </div>
+          
+          
+          <a class="button button--primary search__submit" href="search.html">
+            <img src="../icons/search.png" alt="" class="">
+            Search buses
+          </a>
+        </form>
+      </div>
+    </section>
+
+    <section class="routes" aria-labelledby="routes-title">
+      <div class="routes__header">
+        <h2 class="routes__title" id="routes-title">Popular Routes</h2>
+        <a class="routes__view-all" href="#">
+          View All
+          <img src="../icons/chevron_right.png" alt="" class="">
+        </a>
+      </div>
+
+      <div class="routes__body">
+        <ul class="routes__list">
+
+          <li>
+            <article class="route-card">
+              <div class="placeholder route-card__image route-card__image_1" role="img" aria-label="Lagos skyline and cable-stayed bridge"></div>
+              <div class="route-card__body">
+                <div class="route-card__header">
+                  <h3 class="route-card__title">
+                    <span>Lagos</span>
+                    <img src="../icons/arrorw-right.png" alt="" class="">
+                    <span class="visually-hidden">to</span>
+                    <span>Abuja</span>
+                  </h3>
+                  <span class="badge badge--in-stock">In Stock</span>
+                </div>
+
+                <ul class="route-card__meta">
+                  <li class="route-card__meta-item">
+                    <img src="../icons/clock_dark_blue.png" alt="" class="icon icon--sm">
+                    <span><span class="visually-hidden">Duration: </span>~ 10h 30m</span>
+                  </li>
+                  <li class="route-card__meta-item">
+                    <img src="../icons/bus_front_2.png" alt="" class="icon icon--md">
+                    <span>From ₦15,000</span>
+                  </li>
+                </ul>
+
+                <div class="route-card__actions">
+                  <a class="link" href="#">
+                    View Details<span class="visually-hidden"> for Lagos to Abuja</span>
+                    <img src="../icons/chevron_right.png" alt="" class="">
+                  </a>
+                  <a class="button button--primary button--md" href="#">
+                    <span>Book Now<span class="visually-hidden"> Lagos to Abuja</span></span>
+                    <img src="../icons/arrow_right_white.png" alt="" class="">
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="route-card">
+              <div class="placeholder route-card__image route-card__image_2" role="img" aria-label="Abuja National Mosque with hills behind"></div>
+              <div class="route-card__body">
+                <div class="route-card__header">
+                  <h3 class="route-card__title">
+                    <span>Abuja</span>
+                    <img src="../icons/arrorw-right.png" alt="" class="">
+                    <span class="visually-hidden">to</span>
+                    <span>Lagos</span>
+                  </h3>
+                  <span class="badge badge--in-stock">In Stock</span>
+                </div>
+
+                <ul class="route-card__meta">
+                  <li class="route-card__meta-item">
+                    <img src="../icons/clock_dark_blue.png" alt="" class="icon icon--sm">
+                    <span><span class="visually-hidden">Duration: </span>~ 8h 45m</span>
+                  </li>
+                  <li class="route-card__meta-item">
+                    <img src="../icons/bus_front_2.png" alt="" class="icon icon--md">
+                    <span>From ₦15,000</span>
+                  </li>
+                </ul>
+
+                <div class="route-card__actions">
+                  <a class="link" href="#">
+                    View Details<span class="visually-hidden"> for Abuja to Lagos</span>
+                    <img src="../icons/chevron_right.png" alt="" class="">
+                  </a>
+                  <a class="button button--primary button--md" href="#">
+                    <span>Book Now<span class="visually-hidden"> Abuja to Lagos</span></span>
+                    <img src="../icons/arrow_right_white.png" alt="" class="">
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="route-card">
+              <div class="placeholder route-card__image route-card__image_3" role="img" aria-label="Port Harcourt waterfront and tower"></div>
+              <div class="route-card__body">
+                <div class="route-card__header">
+                  <h3 class="route-card__title">
+                    <span>Lagos</span>
+                    <img src="../icons/arrorw-right.png" alt="" class="">
+                    <span class="visually-hidden">to</span>
+                    <span>Port Harcourt</span>
+                  </h3>
+                  <span class="badge badge--in-stock">In Stock</span>
+                </div>
+
+                <ul class="route-card__meta">
+                  <li class="route-card__meta-item">
+                    <img src="../icons/clock_dark_blue.png" alt="" class="icon icon--sm">
+                    <span><span class="visually-hidden">Duration: </span>~ 8h 15m</span>
+                  </li>
+                  <li class="route-card__meta-item">
+                    <img src="../icons/bus_front_2.png" alt="" class="icon icon--md">
+                    <span>From ₦20,000</span>
+                  </li>
+                </ul>
+
+                <div class="route-card__actions">
+                  <a class="link" href="#">
+                    View Details<span class="visually-hidden"> for Lagos to Port Harcourt</span>
+                    <img src="../icons/chevron_right.png" alt="" class="">
+                  </a>
+                  <a class="button button--primary button--md" href="#">
+                    <span>Book Now<span class="visually-hidden"> Lagos to Port Harcourt</span></span>
+                    <img src="../icons/arrow_right_white.png" alt="" class="">
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  </footer>
+
+</body>
+</html>

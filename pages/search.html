@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results – GlideLine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/search.css">
+    <link rel="icon" type="image/png" href="../icons/logo.png">
+</head>
+
+<body>
+
+  <header class="site-header">
+     <a class="brand" href="../index.html" aria-label="GlideLine home">
+      <div class="placeholder placeholder--logo" role="img" aria-label="GlideLine logo"></div>
+      <div class="brand__text">
+        <span class="brand__name">GlideLine</span>
+        <span class="brand__tagline">Book. Pay. Track.</span>
+      </div>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul class="main-nav__list">
+        <li><a class="main-nav__link" href="../index.html">Home</a></li>
+        <li><a class="main-nav__link main-nav__link--active" href="./search.html" aria-current="page">Book a trip</a></li>
+        <li><a class="main-nav__link" href="#">Track Journey</a></li>
+        <li><a class="main-nav__link" href="#">Help &amp; Support</a></li>
+        <li><a class="main-nav__link" href="#">Operator Dashboard</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <button type="button" class="icon-button" aria-label="Notifications (you have new notifications)">
+        <img src="../icons/bell.svg" alt="" class="icon icon--md">
+        <span class="icon-button__dot" aria-hidden="true"></span>
+      </button>
+
+      <button type="button" class="user-menu">
+        <span class="user-menu__avatar">
+          <img src="../icons/profile_white.svg" alt="" class="icon">
+        </span>
+        <span class="user-menu__name">Cindy</span>
+        <img src="../icons/chevron_down.png" alt="" class="icon icon--sm">
+      </button>
+    </div>
+  </header>
+
+  <main class="results">
+    <div class="results__container">
+
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb__list">
+          <li><a class="breadcrumb__link" href="../index.html">Home</a></li>
+          <img src="../icons/chevron_right_grey.png" alt="">
+          <li><span class="breadcrumb__current" aria-current="page">Search Results</span></li>
+        </ol>
+      </nav>
+
+      <div class="results__heading">
+        <div>
+          <h1 class="results__title">Search Results</h1>
+          <p class="results__summary">
+            <span class="results__route">Lagos  <img src="../icons/arrow_right_grey.png" alt="to" class="icon icon--sm"> Abuja</span>
+            <span class="results__dot" aria-hidden="true">&bull;</span>
+            <span class="results__date">Thu, 24 Apr</span>
+          </p>
+        </div>
+
+        <div class="sort" data-sort>
+          <button type="button" class="sort__trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-options">
+            <span class="sort__label">Sort by price</span>
+            <img src="../icons/chevron_down.png" alt="" class="icon icon--sm sort__chevron">
+          </button>
+          <ul class="sort__menu" id="sort-options" role="listbox" aria-label="Sort trips" hidden>
+            <li><button type="button" class="sort__option" role="option" aria-selected="true" data-sort-value="price-asc">Price: low to high</button></li>
+            <li><button type="button" class="sort__option" role="option" aria-selected="false" data-sort-value="price-desc">Price: high to low</button></li>
+            <li><button type="button" class="sort__option" role="option" aria-selected="false" data-sort-value="departure">Departure time</button></li>
+            <li><button type="button" class="sort__option" role="option" aria-selected="false" data-sort-value="rating">Top rated</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="results__layout">
+
+        <aside class="filters" aria-labelledby="filters-title">
+          <h2 class="filters__title" id="filters-title">Filter Results</h2>
+
+          <form class="filters__form" data-filters>
+            <fieldset class="filters__group">
+              <legend class="filters__legend">Price Range</legend>
+              <label class="filters__option">
+                <input type="checkbox" name="price" value="10-15">
+                <span>&#8358;10k &ndash; &#8358;15k</span>
+              </label>
+              <label class="filters__option">
+                <input type="checkbox" name="price" value="15-20">
+                <span>&#8358;15k &ndash; &#8358;20k</span>
+              </label>
+              <label class="filters__option">
+                <input type="checkbox" name="price" value="20-plus">
+                <span>&#8358;20k+</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="filters__group">
+              <legend class="filters__legend">Departure Time</legend>
+              <label class="filters__option">
+                <input type="checkbox" name="time" value="morning">
+                <span>Morning</span>
+              </label>
+              <label class="filters__option">
+                <input type="checkbox" name="time" value="afternoon">
+                <span>Afternoon</span>
+              </label>
+              <label class="filters__option">
+                <input type="checkbox" name="time" value="evening">
+                <span>Evening</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="filters__group">
+              <legend class="filters__legend">Bus Type</legend>
+              <label class="filters__option">
+                <input type="radio" name="bus-type" value="express" checked>
+                <span>Express</span>
+              </label>
+              <label class="filters__option">
+                <input type="radio" name="bus-type" value="luxury">
+                <span>Luxury</span>
+              </label>
+              <label class="filters__option">
+                <input type="radio" name="bus-type" value="vip">
+                <span>VIP</span>
+              </label>
+            </fieldset>
+
+            <button type="reset" class="filters__reset">Reset Filters</button>
+          </form>
+        </aside>
+
+        <section class="trips" aria-label="Available trips">
+          <ul class="trips__list" data-trips>
+
+            <li class="trip" data-price="15000" data-time="morning" data-bus-type="express" data-departure="420" data-rating="4.6">
+              <div class="trip__media">
+                <img src="../img/passenger_bus.png" alt="GlideLine express bus" class="trip__image">
+              </div>
+
+              <div class="trip__body">
+                <h3 class="trip__operator">ABC Transport</h3>
+                <p class="trip__rating">
+                  <span class="stars" aria-label="Rated 4 out of 5">
+                    <img src="../icons/Star.png" alt="" class="stars__icon">
+                    <img src="../icons/Star.png" alt="" class="stars__icon">
+                    <img src="../icons/Star.png" alt="" class="stars__icon">
+                    <img src="../icons/Star.png" alt="" class="stars__icon">
+                    <img src="../icons/Star.png" alt="" class="stars__icon stars__icon--empty">
+                  </span>
+                  <span class="trip__score">46</span>
+                  <span class="trip__reviews">(2.5k reviews)</span>
+                </p>
+                <p class="trip__time">7:00 AM &ndash; 10:00 PM</p>
+              </div>
+
+              <div class="trip__action">
+                <p class="trip__price">&#8358;15,000</p>
+                <a class="button button--primary trip__cta" href="./trip.html">
+                  Select Seats
+                  <img src="../icons/arrow_right_white.png" alt="" class="icon icon--sm">
+                </a>
+              </div>
+
+              <a class="trip__chevron" href="./trip.html" aria-label="View ABC Transport trips">
+                <img src="../icons/chevron_right.png" alt="" class="icon icon--sm">
+              </a>
+            </li>
+
+            <li class="trip" data-price="16000" data-time="morning" data-bus-type="express" data-departure="480" data-rating="4.6">
+              <div class="trip__media">
+                <img src="../img/passenger_bus.png" alt="GlideLine express bus" class="trip__image">
+              </div>
+
+              <div class="trip__body">
+                <h3 class="trip__operator">Peace Mass Transit</h3>
+                <p class="trip__rating">
+                  <span class="stars" aria-label="Rated 4 out of 5">
+                    <img src="../icons/Star.png" alt="" class="stars__icon">
+                    <img src="../icons/Star.png" alt="" class="stars__icon">
+                    <img src="../icons/Star.png" alt="" class="stars__icon">
+                    <img src="../icons/Star.png" alt="" class="stars__icon">
+                    <img src="../icons/Star.png" alt="" class="stars__icon stars__icon--empty">
+                  </span>
+                  <span class="trip__score">46</span>
+                  <span class="trip__reviews">(1.5k reviews)</span>
+                </p>
+                <p class="trip__time">8:00 AM &ndash; 2:00 PM</p>
+              </div>
+
+              <div class="trip__action">
+                <p class="trip__price">&#8358;16,000</p>
+                <a class="button button--primary trip__cta" href="./trip.html">
+                  Select Seats
+                  <img src="../icons/arrow_right_white.png" alt="" class="icon icon--sm">
+                </a>
+              </div>
+
+              <a class="trip__chevron" href="./trip.html" aria-label="View Peace Mass Transit trips">
+                <img src="../icons/chevron_right.png" alt="" class="icon icon--sm">
+              </a>
+            </li>
+
+            <li class="trip" data-price="17000" data-time="morning" data-bus-type="express" data-departure="540" data-rating="4.7">
+              <div class="trip__media">
+                <img src="../img/passenger_bus.png" alt="GlideLine express bus" class="trip__image">
+              </div>
+
+              <div class="trip__body">
+                <h3 class="trip__operator">God is Good Motors</h3>
+                <p class="trip__rating">
+                  <span class="stars" aria-label="Rated 4 out of 5">
+                    <img src="../icons/Star.png" alt="" class="stars__icon">
+                    <img src="../icons/Star.png" alt="" class="stars__icon">
+                    <img src="../icons/Star.png" alt="" class="stars__icon">
+                    <img src="../icons/Star.png" alt="" class="stars__icon">
+                    <img src="../icons/Star.png" alt="" class="stars__icon stars__icon--empty">
+                  </span>
+                  <span class="trip__score">47</span>
+                  <span class="trip__reviews">(1.2k reviews)</span>
+                </p>
+                <p class="trip__time">9:00 AM &ndash; 3:00 PM</p>
+              </div>
+
+              <div class="trip__action">
+                <p class="trip__price">&#8358;17,000</p>
+                <a class="button button--primary trip__cta" href="./trip.html">
+                  Select Seats
+                  <img src="../icons/arrow_right_white.png" alt="" class="icon icon--sm">
+                </a>
+              </div>
+
+              <a class="trip__chevron" href="./trip.html" aria-label="View God is Good Motors trips">
+                <img src="../icons/chevron_right.png" alt="" class="icon icon--sm">
+              </a>
+            </li>
+
+          </ul>
+
+          <p class="trips__empty" data-empty hidden>
+            No trips match your filters. Try adjusting the price range or departure time.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"></footer>
+
+  <script src="../js/search.js" defer></script>
+
+</body>
+</html>

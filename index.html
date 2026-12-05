@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlideLine – Book. Pay. Track.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/index.css">
+  <link rel="icon" type="image/x-icon" href="./icons/logo.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="GlideLine home">
+      <div class="placeholder placeholder--logo" role="img" aria-label="GlideLine logo"></div>
+      <div class="brand__text">
+        <span class="brand__name">GlideLine</span>
+        <span class="brand__tagline">Book. Pay. Track.</span>
+      </div>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul class="main-nav__list">
+        <li><a class="main-nav__link main-nav__link--active" href="#" aria-current="page">Home</a></li>
+        <li>
+          <a class="main-nav__link" href="./pages/trip.html">
+            Book a Trip
+            <img src="./icons/chevron_down.png" alt="" class="">
+          </a>
+        </li>
+        <li><a class="main-nav__link" href="#">Track Journey</a></li>
+        <li>
+          <a class="main-nav__link" href="#">
+            Help &amp; Support
+            <img src="./icons/chevron_down.png" alt="" class="">
+          </a>
+        </li>
+         <li><a class="main-nav__link" href="#">Operator Dashboard</a></li>
+      </ul>
+    </nav>
+
+    <a class="button button--primary button--lg site-header__cta" href="#">Login/Sign Up</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__content">
+        <h1 class="hero__title">
+          <span class="hero__title-line">Every Journey</span>
+          <span class="hero__title-line hero__title-line--accent">Matters.</span>
+        </h1>
+        <p class="hero__subtitle">
+          Book bus tickets, track your journey<br class="hero__break">
+          and travel with confidence across Nigeria.
+        </p>
+
+        <ul class="hero__badges">
+          <li class="hero__badge">
+            <img src="./icons/shield_dark.png" alt="" class="">
+            <span>Safe &amp; Reliable</span>
+          </li>
+          <li class="hero__badge">
+            <img src="./icons/zap.png" alt="" class="">
+            <span>Fast Booking</span>
+          </li>
+          <li class="hero__badge">
+            <img src="./icons/headset.png" alt="" class="">
+            <span>24/7 Support</span>
+          </li>
+        </ul>
+
+        <nav class="tabs" aria-label="Quick actions">
+          <ul class="tabs__list">
+            <li class="tabs__item">
+              <a class="tabs__link tabs__link--active" href="#" aria-current="page">
+                <img src="./icons/school_bus.png" alt="" class="">
+                Book a Trip
+              </a>
+            </li>
+            <li class="tabs__item">
+              <a class="tabs__link" href="#">
+                <img src="./icons/location_pin_grey.png" alt="" class="">
+                Track Journey
+              </a>
+            </li>
+            <li class="tabs__item tabs__item--divided">
+              <a class="tabs__link" href="#">
+                <img src="./icons/calculator.png" alt="" class="">
+                Check Fares
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="placeholder placeholder--hero" role="img" aria-label="GlideLine Transit bus on the highway"></div>
+    </section>
+
+    <section class="search" aria-label="Search for buses">
+      <form class="search__form" action="#" method="get" novalidate>
+        <div class="field field--from" data-field="from">
+          <span class="field__label" id="label-from">From</span>
+          <button type="button" class="field__control" aria-labelledby="label-from" aria-haspopup="listbox" aria-expanded="false" aria-controls="from-options">
+            <img src="./icons/location_marker.png" alt="" class="">
+            <span class="field__value" data-placeholder="Select departure city">Select departure city</span>
+            <img src="./icons/chevron_down.png" alt="" class=" field__chevron">
+          </button>
+          <input type="hidden" name="from" value="">
+          <div class="field__panel" id="from-options" role="listbox" aria-labelledby="label-from" hidden></div>
+        </div>
+
+        <button type="button" class="search__swap" aria-label="Swap departure and destination">
+          <img src="./icons/swap.png" alt="" class="">
+        </button>
+
+        <div class="field field--to" data-field="to">
+          <span class="field__label" id="label-to">To</span>
+          <button type="button" class="field__control" aria-labelledby="label-to" aria-haspopup="listbox" aria-expanded="false" aria-controls="to-options">
+            <img src="./icons/location_marker.png" alt="" class="">
+            <span class="field__value" data-placeholder="Select destination city">Select destination city</span>
+            <img src="./icons/chevron_down.png" alt="" class=" field__chevron">
+          </button>
+          <input type="hidden" name="to" value="">
+          <div class="field__panel" id="to-options" role="listbox" aria-labelledby="label-to" hidden></div>
+        </div>
+
+        <div class="field field--date" data-field="date">
+          <span class="field__label" id="label-date">Date</span>
+          <button type="button" class="field__control" aria-labelledby="label-date" aria-haspopup="dialog" aria-expanded="false" aria-controls="date-options">
+            <img src="./icons/calender.png" alt="" class="">
+            <span class="field__value" data-placeholder="Select date">Select date</span>
+            <img src="./icons/chevron_down.png" alt="" class=" field__chevron">
+          </button>
+          <div class="field__panel field__panel--date" id="date-options" role="dialog" aria-labelledby="label-date" hidden>
+            <label class="field__panel-label" for="date-input">Travel date</label>
+            <input type="date" class="field__date-input" id="date-input" name="date" autocomplete="off">
+            <button type="button" class="button button--primary field__apply" data-close>Done</button>
+          </div>
+        </div>
+
+        <div class="field field--passenger" data-field="passenger">
+          <span class="field__label" id="label-passenger">Passenger</span>
+          <button type="button" class="field__control" aria-labelledby="label-passenger" aria-haspopup="dialog" aria-expanded="false" aria-controls="passenger-options">
+            <img src="./icons/profile.png" alt="" class="">
+            <span class="field__value" data-placeholder="1 Passenger">1 Passenger</span>
+            <img src="./icons/chevron_down.png" alt="" class="field__chevron">
+          </button>
+          <input type="hidden" name="passengers" value="1">
+          <div class="field__panel field__panel--passenger" id="passenger-options" role="dialog" aria-labelledby="label-passenger" hidden>
+            <div class="stepper">
+              <button type="button" class="stepper__button" data-step="-1" aria-label="Remove a passenger" disabled>&minus;</button>
+              <span class="stepper__value" aria-live="polite">1</span>
+              <button type="button" class="stepper__button" data-step="1" aria-label="Add a passenger">+</button>
+            </div>
+            <p class="field__hint">Up to 5 passengers per booking</p>
+          </div>
+        </div>
+
+        <button type="submit" class="button button--primary search__submit">
+          <img src="./icons/search.png" alt="" class="">
+          Search buses
+          <img src="./icons/chevron_down_white.png" alt="" class="">
+        </button>
+
+        <p class="search__status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="why" aria-labelledby="why-title">
+      <h2 class="why__title" id="why-title">Why Choose GlideLine?</h2>
+
+      <ul class="why__list">
+        <li class="why__item">
+          <img src="./icons/bus_front.png" alt="" class="icon icon--xl">
+          <div class="why__text">
+            <h3 class="why__item-title">Wide Coverage</h3>
+            <p class="why__item-desc">Across major cities in Nigeria</p>
+          </div>
+        </li>
+        <li class="why__item">
+          <img src="./icons/price_tag.png" alt="" class="icon icon--xl">
+          <div class="why__text">
+            <h3 class="why__item-title">Best Prices</h3>
+            <p class="why__item-desc">Get great deals always</p>
+          </div>
+        </li>
+        <li class="why__item">
+          <img src="./icons/lightning.png" alt="" class="icon icon--xl">
+          <div class="why__text">
+            <h3 class="why__item-title">Instant Booking</h3>
+            <p class="why__item-desc">Book in minutes</p>
+          </div>
+        </li>
+        <li class="why__item">
+          <img src="./icons/shield.png" alt="" class="icon icon--xl">
+          <div class="why__text">
+            <h3 class="why__item-title">Secure Payments</h3>
+            <p class="why__item-desc">Pay safely and easily</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  
+  </footer>
+
+  <script src="./js/index.js" defer></script>
+
+
+</body>
+</html>
