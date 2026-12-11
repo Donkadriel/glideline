@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popular Routes - GlideLine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/popular-routes.css">
+  <link rel="icon" type="image/png" href="../icons/logo.png">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="GlideLine home">
+      <div class="placeholder placeholder--logo" role="img" aria-label="GlideLine logo"></div>
+      <div class="brand__text">
+        <span class="brand__name">GlideLine</span>
+        <span class="brand__tagline">Book. Pay. Track.</span>
+      </div>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul class="main-nav__list">
+        <li><a class="main-nav__link" href="../index.html">Home</a></li>
+        <li><a class="main-nav__link main-nav__link--active" aria-current="page" href="./trip.html">Book a Trip</a></li>
+        <li><a class="main-nav__link" href="./track-journey.html">Track Journey</a></li>
+        <li><a class="main-nav__link" href="./help-support.html">Help & Support</a></li>
+        <li><a class="main-nav__link" href="./operator-dashboard.html">Operator Dashboard</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <button type="button" class="icon-button" aria-label="Notifications">
+        <img src="../icons/bell.svg" alt="" class="icon icon--md">
+        <span class="icon-button__dot" aria-hidden="true"></span>
+      </button>
+      <a class="user-menu" href="./bookings.html" aria-label="My bookings">
+        <span class="user-menu__avatar"><img src="../icons/profile_white.svg" alt="" class="icon"></span>
+        <span class="user-menu__name" data-user-name>Guest</span>
+        <img src="../icons/chevron_down.png" alt="" class="icon icon--sm">
+      </a>
+    </div>
+  </header>
+  <main class="page-main">
+    <section class="page-hero">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <img src="../icons/chevron_right_grey.png" alt="" class="breadcrumb__sep">
+          <a href="./trip.html">Book a Trip</a>
+          <img src="../icons/chevron_right_grey.png" alt="" class="breadcrumb__sep">
+          <span aria-current="page">Popular Routes</span>
+        </nav>
+        <p class="page-hero__eyebrow">Explore destinations</p>
+        <h1 class="page-hero__title">Popular Routes</h1>
+        <p class="page-hero__sub">Choose from our most travelled routes across Nigeria. Select a route to see available buses and book your seat.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__inner">
+        <div class="section__head">
+          <div>
+            <h2 class="section__title">Available routes</h2>
+            <p class="section__sub">All prices shown are starting fares per seat.</p>
+          </div>
+          <div class="routes-filter">
+            <label class="routes-filter__label" for="route-search">Search routes</label>
+            <input class="routes-filter__input" id="route-search" type="search" placeholder="Search by city..." autocomplete="off">
+          </div>
+        </div>
+        <div class="routes-grid" id="popular-routes-grid">
+          <!-- Rendered by js/popular-routes.js -->
+        </div>
+        <p class="empty-state" id="routes-empty" hidden>
+          <span class="empty-state__title">No routes found</span>
+          <span>Try searching for a different city.</span>
+        </p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <nav class="site-footer__nav" aria-label="Footer navigation">
+      <a href="../index.html">Home</a>
+      <a href="./trip.html">Book a Trip</a>
+      <a href="./bookings.html">My Bookings</a>
+      <a href="./track-journey.html">Track Journey</a>
+      <a href="./help-support.html">Help &amp; Support</a>
+    </nav>
+  </footer>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/popular-routes.js" defer></script>
+</body>
+</html>

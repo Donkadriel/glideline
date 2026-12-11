@@ -1,5 +1,49 @@
-/* === Bus Details page === */
-/* Shared navbar/footer styles live in shared.css. */
 @import url("./shared.css");
 
-/* Page-specific styles for the bus details content go here. */
+.bus-layout { display:grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, .9fr); gap: 1.5rem; align-items:start; }
+.bus-layout__main { display:flex; flex-direction:column; gap:1.25rem; }
+.trip-summary-card__top { display:flex; justify-content:space-between; gap:1rem; align-items:flex-start; flex-wrap:wrap; }
+.trip-summary-card__operator { font: 700 1.3rem/1.8rem var(--font-family); color: var(--color-navy); }
+.trip-summary-card__route { font: 600 1.05rem/1.5rem var(--font-family); color: var(--color-navy); display:flex; align-items:center; gap:.5rem; margin-top:.2rem; }
+.inline-arrow { width:1rem; height:1rem; display:inline-block; }
+.trip-summary-card__meta { font: var(--font-small); color: var(--color-grey-text); margin-top:.35rem; }
+.trip-summary-card__price { text-align:right; }
+.trip-summary-card__price-label { display:block; font: var(--font-caption); color: var(--color-grey-text); }
+.trip-summary-card__price-value { display:block; font: 700 1.5rem/2rem var(--font-family); color: var(--color-blue); }
+.trip-summary-card__tags { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; }
+.tag { display:inline-flex; align-items:center; gap:.45rem; padding:.45rem .75rem; background:#f3f8fd; border:1px solid #dbe7f5; border-radius:999px; font: 500 .85rem/1.2rem var(--font-family); color: var(--color-navy); }
+.tag img { width:1rem; height:1rem; }
+
+.seat-card__head { display:flex; justify-content:space-between; gap:1rem; align-items:flex-start; flex-wrap:wrap; margin-bottom:1.25rem; }
+.seat-card__title { font: 700 1.35rem/1.8rem var(--font-family); color: var(--color-navy); }
+.seat-card__sub { font: var(--font-small); color: var(--color-grey-text); margin-top:.25rem; }
+.seat-legend { display:flex; gap:1rem; flex-wrap:wrap; }
+.seat-legend__item { display:inline-flex; align-items:center; gap:.5rem; font: var(--font-caption); color: var(--color-grey-text); }
+.seat-swatch { width:1rem; height:1rem; border-radius:.25rem; border:1px solid #b9cada; background:#fff; display:inline-block; }
+.seat-swatch--selected { background: var(--color-blue); border-color: var(--color-blue); }
+.seat-swatch--occupied { background:#d7dde5; border-color:#b8c2ce; }
+
+.bus-frame { max-width: 34rem; margin: 0 auto; padding: 1.25rem; background:#f8fbff; border:1px solid #dbe7f5; border-radius: 1.25rem; }
+.bus-frame__front { display:flex; align-items:center; justify-content:space-between; padding: .75rem 1rem; margin-bottom:1rem; background:#eef5fc; border-radius:.75rem; color: var(--color-grey-text); font: 600 .9rem/1.2rem var(--font-family); }
+.bus-frame__wheel { width:1.6rem; height:1.6rem; opacity:.7; }
+.seat-grid { display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem 1rem; }
+.seat { min-height:3.25rem; border-radius:.65rem; border:1px solid #9fb7d3; background:#fff; color: var(--color-navy); font: 700 .95rem/1.2rem var(--font-family); cursor:pointer; transition: all .15s ease; }
+.seat:hover:not(:disabled) { border-color: var(--color-blue); background:#eef6fd; }
+.seat--selected { background: var(--color-blue); color:#fff; border-color: var(--color-blue); }
+.seat--occupied, .seat:disabled { background:#d7dde5; color:#6b7785; border-color:#b8c2ce; cursor:not-allowed; }
+.seat:nth-child(4n+2) { margin-right: 1.25rem; }
+.seat:nth-child(4n+3) { margin-left: 1.25rem; }
+
+.booking-summary__title { font: 700 1.35rem/1.8rem var(--font-family); color: var(--color-navy); margin-bottom: .75rem; }
+.booking-summary .btn + .btn { margin-top:.75rem; }
+.booking-summary .form-error { margin: .75rem 0; }
+
+@media (max-width: 1000px){ .bus-layout{ grid-template-columns: 1fr; } .booking-summary{ position: static; } }
+@media (max-width: 640px){
+  .seat-grid{ gap:.65rem .5rem; }
+  .seat:nth-child(4n+2){ margin-right:.5rem; }
+  .seat:nth-child(4n+3){ margin-left:.5rem; }
+  .seat{ min-height:2.9rem; font-size:.85rem; }
+  .trip-summary-card__price{ text-align:left; }
+  .bus-frame{ padding: .9rem; }
+}

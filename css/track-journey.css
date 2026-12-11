@@ -1,5 +1,27 @@
-/* === Track Journey page === */
-/* Shared navbar/footer styles live in shared.css. */
-@import url("./shared.css");
-
-/* Page-specific styles for the track journey content go here. */
+﻿@import url("./shared.css");
+.track-layout { display:grid; gap:1.25rem; max-width: 64rem; }
+.track-form { display:flex; gap:1rem; align-items:flex-end; flex-wrap:wrap; }
+.track-form__field { flex: 1 1 18rem; }
+.track-result__head { display:flex; justify-content:space-between; gap:1rem; align-items:flex-start; margin-bottom:1.25rem; flex-wrap:wrap; }
+.track-result__label { font: var(--font-caption); color: var(--color-grey-text); text-transform:uppercase; letter-spacing:.05em; }
+.track-result__trip { font: 700 1.75rem/2.2rem var(--font-family); color: var(--color-navy); }
+.track-result__route { font: var(--font-body); color: var(--color-grey-text); margin-top:.25rem; }
+.track-progress { margin: 1.25rem 0 1.5rem; }
+.track-progress__bar { height:.6rem; background:#e6eef8; border-radius:999px; overflow:hidden; }
+.track-progress__fill { height:100%; background: linear-gradient(90deg, #1687de, #45a7f2); border-radius:999px; width:10%; transition: width .25s ease; }
+.track-steps { display:grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap:.5rem; margin-top:.9rem; }
+.track-step { text-align:center; color:#7a8a9a; }
+.track-step__dot { width:.8rem; height:.8rem; border-radius:50%; background:#cfdbe8; display:block; margin:0 auto .4rem; }
+.track-step__label { font: 500 .72rem/1rem var(--font-family); display:block; }
+.track-step.is-complete { color: #1f6fb2; }
+.track-step.is-complete .track-step__dot { background:#1687de; }
+.track-step.is-current { color: var(--color-navy); }
+.track-step.is-current .track-step__dot { background:#063463; box-shadow:0 0 0 4px rgba(22,135,222,.15); }
+.track-meta-grid { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:1rem; margin-top:1rem; }
+.track-meta { padding: .85rem 0; border-bottom:1px solid #edf2f8; }
+.track-meta__label { display:block; font: var(--font-caption); color: var(--color-grey-text); margin-bottom:.2rem; }
+.track-meta__value { display:block; font: 600 1rem/1.5rem var(--font-family); color: var(--color-navy); }
+.track-notice { margin-top:1.25rem; }
+@media (max-width: 900px){ .track-meta-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 700px){ .track-steps{ grid-template-columns: repeat(3, minmax(0,1fr)); row-gap:1rem; } }
+@media (max-width: 560px){ .track-meta-grid{ grid-template-columns: 1fr; } .track-form .btn{ width:100%; } }

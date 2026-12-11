@@ -3,16 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Track Journey – GlideLine</title>
+  <title>Track Journey - GlideLine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/track-journey.css">
   <link rel="icon" type="image/png" href="../icons/logo.png">
 </head>
-
 <body>
-
   <header class="site-header">
     <a class="brand" href="../index.html" aria-label="GlideLine home">
       <div class="placeholder placeholder--logo" role="img" aria-label="GlideLine logo"></div>
@@ -21,44 +19,116 @@
         <span class="brand__tagline">Book. Pay. Track.</span>
       </div>
     </a>
-
     <nav class="main-nav" aria-label="Main navigation">
       <ul class="main-nav__list">
         <li><a class="main-nav__link" href="../index.html">Home</a></li>
-        <li><a class="main-nav__link" href="./trip.html">Book a trip</a></li>
-        <li><a class="main-nav__link main-nav__link--active" href="./track-journey.html" aria-current="page">Track Journey</a></li>
-        <li><a class="main-nav__link" href="./help-support.html">Help &amp; Support</a></li>
+        <li><a class="main-nav__link" href="./trip.html">Book a Trip</a></li>
+        <li><a class="main-nav__link main-nav__link--active" aria-current="page" href="./track-journey.html">Track Journey</a></li>
+        <li><a class="main-nav__link" href="./help-support.html">Help & Support</a></li>
         <li><a class="main-nav__link" href="./operator-dashboard.html">Operator Dashboard</a></li>
       </ul>
     </nav>
-
     <div class="site-header__actions">
-      <button type="button" class="icon-button" aria-label="Notifications (you have new notifications)">
+      <button type="button" class="icon-button" aria-label="Notifications">
         <img src="../icons/bell.svg" alt="" class="icon icon--md">
         <span class="icon-button__dot" aria-hidden="true"></span>
       </button>
-
-      <button type="button" class="user-menu">
-        <span class="user-menu__avatar">
-          <img src="../icons/profile_white.svg" alt="" class="icon">
-        </span>
-        <span class="user-menu__name">Cindy</span>
+      <a class="user-menu" href="./bookings.html" aria-label="My bookings">
+        <span class="user-menu__avatar"><img src="../icons/profile_white.svg" alt="" class="icon"></span>
+        <span class="user-menu__name" data-user-name>Guest</span>
         <img src="../icons/chevron_down.png" alt="" class="icon icon--sm">
-      </button>
+      </a>
     </div>
   </header>
-
   <main class="page-main">
-    <!-- Track journey content -->
-  </main>
+    <section class="page-hero">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <img src="../icons/chevron_right_grey.png" alt="" class="breadcrumb__sep">
+          <span aria-current="page">Track Journey</span>
+        </nav>
+        <p class="page-hero__eyebrow">Journey status</p>
+        <h1 class="page-hero__title">Track Journey</h1>
+        <p class="page-hero__sub">Enter your Trip ID to see the current journey status for your booking. Tracking is a frontend simulation based on your scheduled trip time.</p>
+      </div>
+    </section>
 
+    <section class="section">
+      <div class="section__inner track-layout">
+        <article class="card track-search-card">
+          <div class="card__body">
+            <h2 class="card-section-title">Find your trip</h2>
+            <form id="track-form" class="track-form" novalidate>
+              <div class="field-wrap track-form__field">
+                <label for="track-trip-id">Trip ID</label>
+                <input id="track-trip-id" name="tripId" type="text" placeholder="e.g. TRP 000125" autocomplete="off">
+              </div>
+              <button type="submit" class="btn btn--primary">Track Journey</button>
+            </form>
+            <p class="form-error" id="track-error" aria-live="polite"></p>
+            <p class="form-hint">Tip: You can also open tracking from My Bookings.</p>
+          </div>
+        </article>
+
+        <div class="track-result" id="track-result" hidden>
+          <article class="card">
+            <div class="card__body">
+              <div class="track-result__head">
+                <div>
+                  <p class="track-result__label">Trip ID</p>
+                  <h2 class="track-result__trip" id="track-id">—</h2>
+                  <p class="track-result__route" id="track-route">—</p>
+                </div>
+                <span class="status-pill status--scheduled" id="track-status-pill">Scheduled</span>
+              </div>
+
+              <div class="track-progress" aria-label="Journey progress">
+                <div class="track-progress__bar"><div class="track-progress__fill" id="track-progress-fill" style="width:10%"></div></div>
+                <div class="track-steps" id="track-steps">
+                  <div class="track-step" data-step="Scheduled"><span class="track-step__dot"></span><span class="track-step__label">Scheduled</span></div>
+                  <div class="track-step" data-step="Boarding"><span class="track-step__dot"></span><span class="track-step__label">Boarding</span></div>
+                  <div class="track-step" data-step="Departed"><span class="track-step__dot"></span><span class="track-step__label">Departed</span></div>
+                  <div class="track-step" data-step="In Transit"><span class="track-step__dot"></span><span class="track-step__label">In Transit</span></div>
+                  <div class="track-step" data-step="Approaching Destination"><span class="track-step__dot"></span><span class="track-step__label">Approaching</span></div>
+                  <div class="track-step" data-step="Arrived"><span class="track-step__dot"></span><span class="track-step__label">Arrived</span></div>
+                </div>
+              </div>
+
+              <div class="track-meta-grid">
+                <div class="track-meta"><span class="track-meta__label">Departure</span><span class="track-meta__value" id="track-departure">—</span></div>
+                <div class="track-meta"><span class="track-meta__label">Arrival</span><span class="track-meta__value" id="track-arrival">—</span></div>
+                <div class="track-meta"><span class="track-meta__label">Travel Date</span><span class="track-meta__value" id="track-date">—</span></div>
+                <div class="track-meta"><span class="track-meta__label">Bus Operator</span><span class="track-meta__value" id="track-operator">—</span></div>
+                <div class="track-meta"><span class="track-meta__label">Vehicle</span><span class="track-meta__value" id="track-vehicle">—</span></div>
+                <div class="track-meta"><span class="track-meta__label">Seats</span><span class="track-meta__value" id="track-seats">—</span></div>
+              </div>
+
+              <div class="notice notice--warn track-notice">
+                <strong>Simulated tracking:</strong> This status is a frontend demonstration based on the scheduled trip time. No live GPS or backend tracking data is used.
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty-state card" id="track-empty">
+          <p class="empty-state__title">No trip selected</p>
+          <p>Enter a Trip ID above or open tracking from one of your saved bookings.</p>
+          <a class="btn btn--primary" href="./bookings.html">Go to My Bookings</a>
+        </div>
+      </div>
+    </section>
+  </main>
   <footer class="site-footer">
     <nav class="site-footer__nav" aria-label="Footer navigation">
-      <a href="../index.html">Home</a><a href="./trip.html">Book a trip</a>
-      <a href="./bookings.html">Bookings</a><a href="./track-journey.html" aria-current="page">Track Journey</a>
+      <a href="../index.html">Home</a>
+      <a href="./trip.html">Book a Trip</a>
+      <a href="./bookings.html">My Bookings</a>
+      <a href="./track-journey.html">Track Journey</a>
       <a href="./help-support.html">Help &amp; Support</a>
     </nav>
   </footer>
-
+  <script src="../js/app.js" defer></script>
+  <script src="../js/track-journey.js" defer></script>
 </body>
 </html>

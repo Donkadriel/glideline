@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bus Details - GlideLine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/details.css">
+  <link rel="icon" type="image/png" href="../icons/logo.png">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="GlideLine home">
+      <div class="placeholder placeholder--logo" role="img" aria-label="GlideLine logo"></div>
+      <div class="brand__text">
+        <span class="brand__name">GlideLine</span>
+        <span class="brand__tagline">Book. Pay. Track.</span>
+      </div>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul class="main-nav__list">
+        <li><a class="main-nav__link" href="../index.html">Home</a></li>
+        <li><a class="main-nav__link main-nav__link--active" aria-current="page" href="./trip.html">Book a Trip</a></li>
+        <li><a class="main-nav__link" href="./track-journey.html">Track Journey</a></li>
+        <li><a class="main-nav__link" href="./help-support.html">Help & Support</a></li>
+        <li><a class="main-nav__link" href="./operator-dashboard.html">Operator Dashboard</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <button type="button" class="icon-button" aria-label="Notifications">
+        <img src="../icons/bell.svg" alt="" class="icon icon--md">
+        <span class="icon-button__dot" aria-hidden="true"></span>
+      </button>
+      <a class="user-menu" href="./bookings.html" aria-label="My bookings">
+        <span class="user-menu__avatar"><img src="../icons/profile_white.svg" alt="" class="icon"></span>
+        <span class="user-menu__name" data-user-name>Guest</span>
+        <img src="../icons/chevron_down.png" alt="" class="icon icon--sm">
+      </a>
+    </div>
+  </header>
+  <main class="page-main">
+    <section class="page-hero">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <img src="../icons/chevron_right_grey.png" alt="" class="breadcrumb__sep">
+          <a href="./trip.html">Book a Trip</a>
+          <img src="../icons/chevron_right_grey.png" alt="" class="breadcrumb__sep">
+          <a href="./search.html" id="breadcrumb-search">Search Results</a>
+          <img src="../icons/chevron_right_grey.png" alt="" class="breadcrumb__sep">
+          <span aria-current="page">Bus Details</span>
+        </nav>
+        <p class="page-hero__eyebrow">Select your seats</p>
+        <h1 class="page-hero__title">Bus Details</h1>
+        <p class="page-hero__sub" id="bus-subtitle">Review the trip details and choose your preferred seats.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__inner bus-layout">
+        <div class="bus-layout__main">
+          <article class="card trip-summary-card">
+            <div class="card__body">
+              <div class="trip-summary-card__top">
+                <div>
+                  <p class="trip-summary-card__operator" id="bus-operator">ABC Transport</p>
+                  <p class="trip-summary-card__route" id="bus-route">Lagos <img src="../icons/arrorw-right.png" alt="to" class="inline-arrow"> Abuja</p>
+                  <p class="trip-summary-card__meta" id="bus-meta">Thu, 24 Apr · 07:00 AM – 05:30 PM · 1 passenger</p>
+                </div>
+                <div class="trip-summary-card__price">
+                  <span class="trip-summary-card__price-label">Price per seat</span>
+                  <span class="trip-summary-card__price-value" id="bus-price">₦15,000</span>
+                </div>
+              </div>
+              <div class="trip-summary-card__tags" id="bus-tags">
+                <span class="tag"><img src="../icons/air_conditioner.png" alt="">AC</span>
+                <span class="tag"><img src="../icons/wifi.png" alt="">Wifi</span>
+                <span class="tag"><img src="../icons/clock.png" alt="">On-time</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card seat-card">
+            <div class="card__body">
+              <div class="seat-card__head">
+                <div>
+                  <h2 class="seat-card__title">Select Seats</h2>
+                  <p class="seat-card__sub">Click an available seat to select it. Click again to deselect.</p>
+                </div>
+                <div class="seat-legend">
+                  <span class="seat-legend__item"><span class="seat-swatch seat-swatch--available"></span>Available</span>
+                  <span class="seat-legend__item"><span class="seat-swatch seat-swatch--selected"></span>Selected</span>
+                  <span class="seat-legend__item"><span class="seat-swatch seat-swatch--occupied"></span>Occupied</span>
+                </div>
+              </div>
+
+              <div class="bus-frame">
+                <div class="bus-frame__front">
+                  <span class="bus-frame__label">Driver</span>
+                  <img src="../icons/wheelchair.png" alt="" class="bus-frame__wheel" aria-hidden="true">
+                </div>
+                <div class="seat-grid" id="seat-grid" aria-label="Seat selection" role="group">
+                  <!-- Rendered by js/bus-details.js -->
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <aside class="bus-layout__aside">
+          <article class="card booking-summary">
+            <div class="card__body">
+              <h2 class="booking-summary__title">Booking Summary</h2>
+              <div class="info-list">
+                <div class="info-row"><span class="info-row__label">Route</span><span class="info-row__value" id="sum-route">—</span></div>
+                <div class="info-row"><span class="info-row__label">Date</span><span class="info-row__value" id="sum-date">—</span></div>
+                <div class="info-row"><span class="info-row__label">Bus Operator</span><span class="info-row__value" id="sum-operator">—</span></div>
+                <div class="info-row"><span class="info-row__label">Departure</span><span class="info-row__value" id="sum-departure">—</span></div>
+                <div class="info-row"><span class="info-row__label">Selected Seats</span><span class="info-row__value" id="sum-seats">None</span></div>
+                <div class="info-row"><span class="info-row__label">Price per seat</span><span class="info-row__value" id="sum-price">—</span></div>
+              </div>
+              <div class="info-total">
+                <span>Total</span>
+                <span class="amount" id="sum-total">₦0</span>
+              </div>
+              <p class="form-error" id="seat-error" aria-live="polite"></p>
+              <button type="button" class="btn btn--primary btn--block" id="continue-to-passenger">Continue</button>
+              <a class="btn btn--ghost btn--block" href="./search.html" id="back-to-search">Back to Search Results</a>
+            </div>
+          </article>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <nav class="site-footer__nav" aria-label="Footer navigation">
+      <a href="../index.html">Home</a>
+      <a href="./trip.html">Book a Trip</a>
+      <a href="./bookings.html">My Bookings</a>
+      <a href="./track-journey.html">Track Journey</a>
+      <a href="./help-support.html">Help &amp; Support</a>
+    </nav>
+  </footer>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/bus-details.js" defer></script>
+</body>
+</html>

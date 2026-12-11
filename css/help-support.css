@@ -1,5 +1,16 @@
-/* === Help & Support page === */
-/* Shared navbar/footer styles live in shared.css. */
-@import url("./shared.css");
-
-/* Page-specific styles for the help and support content go here. */
+﻿@import url("./shared.css");
+.support-layout { display:grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap:1.5rem; align-items:start; }
+.support-cards { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:1rem; }
+.support-card__body { display:flex; flex-direction:column; gap:.65rem; height:100%; }
+.support-card__icon { width:3rem; height:3rem; border-radius:.85rem; background:#edf5fd; display:grid; place-items:center; }
+.support-card__icon img { width:1.4rem; height:1.4rem; object-fit:contain; }
+.support-card__title { font: 700 1.2rem/1.6rem var(--font-family); color: var(--color-navy); }
+.support-card__text { font: var(--font-small); color: var(--color-grey-text); }
+.support-card__detail { font: 600 .95rem/1.4rem var(--font-family); color: var(--color-navy); word-break: break-word; }
+.support-card .btn { margin-top:auto; align-self:flex-start; }
+.faq-list { display:flex; flex-direction:column; gap:.75rem; }
+.faq-item { border:1px solid #e3edf9; border-radius:.8rem; background:#fbfdff; padding: .1rem 1rem; }
+.faq-item__question { cursor:pointer; padding: .9rem 0; font: 600 1rem/1.5rem var(--font-family); color: var(--color-navy); }
+.faq-item__answer { padding: 0 0 1rem; font: var(--font-small); color: var(--color-grey-text); }
+@media (max-width: 1100px){ .support-layout{ grid-template-columns:1fr; } }
+@media (max-width: 800px){ .support-cards{ grid-template-columns:1fr; } }

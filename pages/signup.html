@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - GlideLine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="icon" type="image/png" href="../icons/logo.png">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="GlideLine home">
+      <div class="placeholder placeholder--logo" role="img" aria-label="GlideLine logo"></div>
+      <div class="brand__text">
+        <span class="brand__name">GlideLine</span>
+        <span class="brand__tagline">Book. Pay. Track.</span>
+      </div>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul class="main-nav__list">
+        <li><a class="main-nav__link" href="../index.html">Home</a></li>
+        <li><a class="main-nav__link" href="./trip.html">Book a Trip</a></li>
+        <li><a class="main-nav__link" href="./track-journey.html">Track Journey</a></li>
+        <li><a class="main-nav__link" href="./help-support.html">Help & Support</a></li>
+        <li><a class="main-nav__link" href="./operator-dashboard.html">Operator Dashboard</a></li>
+      </ul>
+    </nav>
+    <a class="button button--primary button--lg site-header__cta" href="./login.html">Login/Sign Up</a>
+  </header>
+  <main class="auth-page">
+    <section class="auth-layout">
+      <div class="auth-media" aria-hidden="true">
+        <img src="../img/image 24.png" alt="Comfortable bus interior" class="auth-media__image">
+      </div>
+      <div class="auth-panel">
+        <div class="auth-card">
+          <p class="auth-card__eyebrow">Create your account</p>
+          <h1 class="auth-card__title">Sign Up for GlideLine</h1>
+          <p class="auth-card__sub">Save your details, book faster, and keep all your tickets in one place.</p>
+
+          <form class="auth-form" id="signup-form" novalidate>
+            <div class="field-wrap">
+              <label for="signup-name">Full Name</label>
+              <input id="signup-name" name="name" type="text" autocomplete="name" placeholder="Enter your full name" required>
+            </div>
+            <div class="field-wrap">
+              <label for="signup-email">Email Address</label>
+              <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" required>
+            </div>
+            <div class="field-wrap">
+              <label for="signup-phone">Phone Number</label>
+              <input id="signup-phone" name="phone" type="tel" autocomplete="tel" placeholder="Enter your phone number" required>
+            </div>
+            <div class="field-wrap">
+              <label for="signup-password">Password</label>
+              <div class="password-wrap">
+                <input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="Create a password" required>
+                <button type="button" class="password-toggle" data-toggle-password="signup-password" aria-label="Show password">Show</button>
+              </div>
+              <p class="form-hint">Use at least 8 characters.</p>
+            </div>
+            <div class="field-wrap">
+              <label for="signup-confirm">Confirm Password</label>
+              <div class="password-wrap">
+                <input id="signup-confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Confirm your password" required>
+                <button type="button" class="password-toggle" data-toggle-password="signup-confirm" aria-label="Show password">Show</button>
+              </div>
+            </div>
+            <label class="check-inline check-inline--top"><input type="checkbox" id="signup-terms" required> <span>I agree to the demo Terms and Privacy Policy.</span></label>
+            <p class="form-error" id="signup-error" aria-live="polite"></p>
+            <button type="submit" class="btn btn--primary btn--block">Create Account</button>
+          </form>
+
+          <div class="auth-divider"><span>Or continue with</span></div>
+          <div class="auth-socials">
+            <button type="button" class="auth-social" data-social-login="Google">
+              <img src="../icons/devicon_google.png" alt="" aria-hidden="true"> Google
+            </button>
+            <button type="button" class="auth-social" data-social-login="Apple">
+              <span class="auth-social__apple" aria-hidden="true">ï£¿</span> Apple
+            </button>
+          </div>
+          <p class="auth-demo-note" id="social-login-note" aria-live="polite"></p>
+
+          <p class="auth-switch">Already have an accountÂ· <a class="auth-link" href="./login.html">Login</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <nav class="site-footer__nav" aria-label="Footer navigation">
+      <a href="../index.html">Home</a>
+      <a href="./trip.html">Book a Trip</a>
+      <a href="./bookings.html">My Bookings</a>
+      <a href="./track-journey.html">Track Journey</a>
+      <a href="./help-support.html">Help &amp; Support</a>
+    </nav>
+  </footer>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+</body>
+</html>

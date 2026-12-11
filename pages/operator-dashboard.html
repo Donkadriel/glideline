@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Operator Dashboard � GlideLine</title>
+  <title>Operator Dashboard - GlideLine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,31 +22,125 @@
     <nav class="main-nav" aria-label="Main navigation">
       <ul class="main-nav__list">
         <li><a class="main-nav__link" href="../index.html">Home</a></li>
-        <li><a class="main-nav__link" href="./trip.html">Book a trip</a></li>
+        <li><a class="main-nav__link" href="./trip.html">Book a Trip</a></li>
         <li><a class="main-nav__link" href="./track-journey.html">Track Journey</a></li>
-        <li><a class="main-nav__link" href="./help-support.html">Help &amp; Support</a></li>
-        <li><a class="main-nav__link main-nav__link--active" href="./operator-dashboard.html" aria-current="page">Operator Dashboard</a></li>
+        <li><a class="main-nav__link" href="./help-support.html">Help & Support</a></li>
+        <li><a class="main-nav__link main-nav__link--active" aria-current="page" href="./operator-dashboard.html">Operator Dashboard</a></li>
       </ul>
     </nav>
     <div class="site-header__actions">
-      <button type="button" class="icon-button" aria-label="Notifications (you have new notifications)">
+      <button type="button" class="icon-button" aria-label="Notifications">
         <img src="../icons/bell.svg" alt="" class="icon icon--md">
         <span class="icon-button__dot" aria-hidden="true"></span>
       </button>
-      <button type="button" class="user-menu">
+      <a class="user-menu" href="./bookings.html" aria-label="My bookings">
         <span class="user-menu__avatar"><img src="../icons/profile_white.svg" alt="" class="icon"></span>
-        <span class="user-menu__name">Cindy</span>
+        <span class="user-menu__name" data-user-name>Guest</span>
         <img src="../icons/chevron_down.png" alt="" class="icon icon--sm">
-      </button>
+      </a>
     </div>
   </header>
-  <main class="page-main"></main>
+  <main class="page-main">
+    <section class="page-hero">
+      <div class="page-hero__inner">
+        <p class="page-hero__eyebrow">Operations overview</p>
+        <h1 class="page-hero__title">Operator Dashboard</h1>
+        <p class="page-hero__sub">A frontend demonstration of key operator metrics calculated from saved booking data in this browser.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__inner dashboard-layout">
+        <aside class="dashboard-sidebar card">
+          <div class="card__body">
+            <p class="dashboard-sidebar__label">Dashboard</p>
+            <nav class="dashboard-sidebar__nav" aria-label="Dashboard sections">
+              <a class="dashboard-sidebar__link dashboard-sidebar__link--active" href="./operator-dashboard.html"><img src="../icons/calculator.png" alt="">Overview</a>
+              <span class="dashboard-sidebar__link dashboard-sidebar__link--disabled" aria-disabled="true"><img src="../icons/calender_outline.png" alt="">Schedules</span>
+              <span class="dashboard-sidebar__link dashboard-sidebar__link--disabled" aria-disabled="true"><img src="../icons/bus_front_2.png" alt="">Fleet</span>
+              <span class="dashboard-sidebar__link dashboard-sidebar__link--disabled" aria-disabled="true"><img src="../icons/Group.png" alt="">Bookings</span>
+              <span class="dashboard-sidebar__link dashboard-sidebar__link--disabled" aria-disabled="true"><img src="../icons/Vector (3).png" alt="">Reports</span>
+              <span class="dashboard-sidebar__link dashboard-sidebar__link--disabled" aria-disabled="true"><img src="../icons/Vector.png" alt="">Settings</span>
+            </nav>
+            <p class="dashboard-sidebar__note">Only Overview is active in this frontend demo.</p>
+          </div>
+        </aside>
+
+        <div class="dashboard-main">
+          <div class="stats-grid">
+            <article class="card stat-card">
+              <div class="card__body">
+                <p class="stat-card__label">Total Trips</p>
+                <p class="stat-card__value" id="stat-trips">0</p>
+                <p class="stat-card__note">Confirmed bookings</p>
+              </div>
+            </article>
+            <article class="card stat-card">
+              <div class="card__body">
+                <p class="stat-card__label">Average Occupancy</p>
+                <p class="stat-card__value" id="stat-occupancy">0%</p>
+                <p class="stat-card__note">Seats booked / available</p>
+              </div>
+            </article>
+            <article class="card stat-card">
+              <div class="card__body">
+                <p class="stat-card__label">Total Revenue</p>
+                <p class="stat-card__value" id="stat-revenue">₦0</p>
+                <p class="stat-card__note">From saved bookings</p>
+              </div>
+            </article>
+            <article class="card stat-card">
+              <div class="card__body">
+                <p class="stat-card__label">Total Profit</p>
+                <p class="stat-card__value" id="stat-profit">₦0</p>
+                <p class="stat-card__note">Estimated (30% of revenue)</p>
+              </div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card__body">
+              <div class="section__head">
+                <div>
+                  <h2 class="card-section-title">Recent Bookings</h2>
+                  <p class="section__sub">Latest bookings stored in this browser.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Trip ID</th>
+                      <th>Route</th>
+                      <th>Date</th>
+                      <th>Seats</th>
+                      <th>Amount</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboard-bookings-body"></tbody>
+                </table>
+              </div>
+              <div class="empty-state" id="dashboard-empty" hidden>
+                <p class="empty-state__title">No booking data yet</p>
+                <p>Dashboard metrics will update after bookings are created.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
   <footer class="site-footer">
     <nav class="site-footer__nav" aria-label="Footer navigation">
-      <a href="../index.html">Home</a><a href="./trip.html">Book a trip</a>
-      <a href="./bookings.html">Bookings</a><a href="./track-journey.html">Track Journey</a>
-      <a href="./help-support.html">Help &amp; Support</a><a href="./operator-dashboard.html" aria-current="page">Operator Dashboard</a>
+      <a href="../index.html">Home</a>
+      <a href="./trip.html">Book a Trip</a>
+      <a href="./bookings.html">My Bookings</a>
+      <a href="./track-journey.html">Track Journey</a>
+      <a href="./help-support.html">Help &amp; Support</a>
     </nav>
   </footer>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/operator-dashboard.js" defer></script>
 </body>
 </html>

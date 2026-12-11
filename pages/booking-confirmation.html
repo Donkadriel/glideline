@@ -3,16 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Booking Confirmation – GlideLine</title>
+  <title>Booking Confirmation - GlideLine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/booking-confirmation.css">
   <link rel="icon" type="image/png" href="../icons/logo.png">
 </head>
-
 <body>
-
   <header class="site-header">
     <a class="brand" href="../index.html" aria-label="GlideLine home">
       <div class="placeholder placeholder--logo" role="img" aria-label="GlideLine logo"></div>
@@ -21,48 +19,99 @@
         <span class="brand__tagline">Book. Pay. Track.</span>
       </div>
     </a>
-
     <nav class="main-nav" aria-label="Main navigation">
       <ul class="main-nav__list">
         <li><a class="main-nav__link" href="../index.html">Home</a></li>
-        <li><a class="main-nav__link main-nav__link--active" href="./trip.html" aria-current="page">Book a trip</a></li>
+        <li><a class="main-nav__link main-nav__link--active" aria-current="page" href="./trip.html">Book a Trip</a></li>
         <li><a class="main-nav__link" href="./track-journey.html">Track Journey</a></li>
-        <li><a class="main-nav__link" href="./help-support.html">Help &amp; Support</a></li>
+        <li><a class="main-nav__link" href="./help-support.html">Help & Support</a></li>
         <li><a class="main-nav__link" href="./operator-dashboard.html">Operator Dashboard</a></li>
       </ul>
     </nav>
-
     <div class="site-header__actions">
-      <button type="button" class="icon-button" aria-label="Notifications (you have new notifications)">
+      <button type="button" class="icon-button" aria-label="Notifications">
         <img src="../icons/bell.svg" alt="" class="icon icon--md">
         <span class="icon-button__dot" aria-hidden="true"></span>
       </button>
-
-      <button type="button" class="user-menu">
-        <span class="user-menu__avatar">
-          <img src="../icons/profile_white.svg" alt="" class="icon">
-        </span>
-        <span class="user-menu__name">Cindy</span>
+      <a class="user-menu" href="./bookings.html" aria-label="My bookings">
+        <span class="user-menu__avatar"><img src="../icons/profile_white.svg" alt="" class="icon"></span>
+        <span class="user-menu__name" data-user-name>Guest</span>
         <img src="../icons/chevron_down.png" alt="" class="icon icon--sm">
-      </button>
+      </a>
     </div>
   </header>
-
   <main class="page-main">
-    <!-- Booking confirmation content -->
-    <nav class="page-flow" aria-label="After booking">
-      <a href="./bookings.html">View my bookings</a>
-      <a href="./trip.html">Book another trip</a>
-    </nav>
-  </main>
+    <section class="section confirm-section">
+      <div class="section__inner confirm-layout">
+        <div class="confirm-card card">
+          <div class="card__body">
+            <div class="confirm-success">
+              <div class="confirm-success__icon" aria-hidden="true">✓</div>
+              <p class="confirm-success__eyebrow">Booking Successful</p>
+              <h1 class="confirm-success__title">Thank you, your ticket has been confirmed.</h1>
+              <p class="confirm-success__sub">Your booking details are saved below. You can view your ticket anytime from My Bookings.</p>
+            </div>
 
+            <div class="confirm-grid">
+              <div class="confirm-block">
+                <h2 class="confirm-block__title">Booking Information</h2>
+                <div class="info-list">
+                  <div class="info-row"><span class="info-row__label">Booking Reference</span><span class="info-row__value" id="conf-ref">—</span></div>
+                  <div class="info-row"><span class="info-row__label">Trip ID</span><span class="info-row__value" id="conf-trip-id">—</span></div>
+                  <div class="info-row"><span class="info-row__label">Booking Status</span><span class="info-row__value" id="conf-status">—</span></div>
+                  <div class="info-row"><span class="info-row__label">Payment Method</span><span class="info-row__value" id="conf-payment">—</span></div>
+                </div>
+              </div>
+              <div class="confirm-block">
+                <h2 class="confirm-block__title">Journey Information</h2>
+                <div class="info-list">
+                  <div class="info-row"><span class="info-row__label">Route</span><span class="info-row__value" id="conf-route">—</span></div>
+                  <div class="info-row"><span class="info-row__label">Travel Date</span><span class="info-row__value" id="conf-date">—</span></div>
+                  <div class="info-row"><span class="info-row__label">Departure / Arrival</span><span class="info-row__value" id="conf-time">—</span></div>
+                  <div class="info-row"><span class="info-row__label">Selected Seats</span><span class="info-row__value" id="conf-seats">—</span></div>
+                </div>
+              </div>
+              <div class="confirm-block">
+                <h2 class="confirm-block__title">Passenger Information</h2>
+                <div class="info-list">
+                  <div class="info-row"><span class="info-row__label">Full Name</span><span class="info-row__value" id="conf-name">—</span></div>
+                  <div class="info-row"><span class="info-row__label">Email</span><span class="info-row__value" id="conf-email">—</span></div>
+                  <div class="info-row"><span class="info-row__label">Phone</span><span class="info-row__value" id="conf-phone">—</span></div>
+                  <div class="info-row"><span class="info-row__label">Bus Operator</span><span class="info-row__value" id="conf-operator">—</span></div>
+                </div>
+              </div>
+              <div class="confirm-block confirm-block--total">
+                <h2 class="confirm-block__title">Payment Summary</h2>
+                <div class="info-list">
+                  <div class="info-row"><span class="info-row__label">Price per seat</span><span class="info-row__value" id="conf-price">—</span></div>
+                  <div class="info-row"><span class="info-row__label">Seats</span><span class="info-row__value" id="conf-seat-count">—</span></div>
+                </div>
+                <div class="info-total">
+                  <span>Total Amount</span>
+                  <span class="amount" id="conf-total">₦0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="confirm-actions">
+              <a class="btn btn--primary" href="./bookings.html" id="view-ticket-btn">View Ticket</a>
+              <a class="btn btn--ghost" href="./trip.html">Back to Home</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
   <footer class="site-footer">
     <nav class="site-footer__nav" aria-label="Footer navigation">
-      <a href="../index.html">Home</a><a href="./trip.html">Book a trip</a>
-      <a href="./bookings.html">Bookings</a><a href="./track-journey.html">Track Journey</a>
+      <a href="../index.html">Home</a>
+      <a href="./trip.html">Book a Trip</a>
+      <a href="./bookings.html">My Bookings</a>
+      <a href="./track-journey.html">Track Journey</a>
       <a href="./help-support.html">Help &amp; Support</a>
     </nav>
   </footer>
-
+  <script src="../js/app.js" defer></script>
+  <script src="../js/booking-confirmation.js" defer></script>
 </body>
 </html>

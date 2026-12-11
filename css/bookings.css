@@ -1,5 +1,17 @@
-/* === Bookings page === */
-/* Shared navbar/footer styles live in shared.css. */
-@import url("./shared.css");
-
-/* Page-specific styles for the bookings content go here. */
+﻿@import url("./shared.css");
+.table-wrap { overflow-x:auto; }
+.bookings-table { width:100%; border-collapse:collapse; min-width: 760px; }
+.bookings-table th, .bookings-table td { padding: 1rem .9rem; text-align:left; border-bottom:1px solid #e6eef8; vertical-align:middle; }
+.bookings-table th { font: 600 .85rem/1.2rem var(--font-family); color: var(--color-grey-text); text-transform:uppercase; letter-spacing:.04em; background:#f8fbff; }
+.bookings-table td { font: var(--font-small); color: var(--color-navy); }
+.table-actions { display:flex; gap:.5rem; flex-wrap:wrap; }
+@media (max-width: 860px){
+  .bookings-table { min-width: 0; }
+  .bookings-table thead { display:none; }
+  .bookings-table, .bookings-table tbody, .bookings-table tr, .bookings-table td { display:block; width:100%; }
+  .bookings-table tr { padding: .75rem 0; border-bottom:1px solid #e6eef8; }
+  .bookings-table td { border:0; padding:.35rem 0; display:flex; justify-content:space-between; gap:1rem; }
+  .bookings-table td::before { content: attr(data-label); font-weight:600; color: var(--color-grey-text); }
+  .bookings-table td[data-label="Actions"] { display:block; }
+  .bookings-table td[data-label="Actions"]::before { display:block; margin-bottom:.35rem; }
+}

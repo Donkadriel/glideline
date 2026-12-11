@@ -25,7 +25,7 @@
     <nav class="main-nav" aria-label="Main navigation">
       <ul class="main-nav__list">
         <li><a class="main-nav__link" href="../index.html">Home</a></li>
-        <li><a class="main-nav__link main-nav__link--active" href="./search.html" aria-current="page">Book a trip</a></li>
+        <li><a class="main-nav__link main-nav__link--active" href="./trip.html" aria-current="page">Book a Trip</a></li>
         <li><a class="main-nav__link" href="./track-journey.html">Track Journey</a></li>
         <li><a class="main-nav__link" href="./help-support.html">Help &amp; Support</a></li>
         <li><a class="main-nav__link" href="./operator-dashboard.html">Operator Dashboard</a></li>
@@ -38,13 +38,13 @@
         <span class="icon-button__dot" aria-hidden="true"></span>
       </button>
 
-      <button type="button" class="user-menu">
+      <a class="user-menu" href="./bookings.html" aria-label="My bookings">
         <span class="user-menu__avatar">
           <img src="../icons/profile_white.svg" alt="" class="icon">
         </span>
-        <span class="user-menu__name">Cindy</span>
+        <span class="user-menu__name" data-user-name>Guest</span>
         <img src="../icons/chevron_down.png" alt="" class="icon icon--sm">
-      </button>
+      </a>
     </div>
   </header>
 
@@ -55,6 +55,8 @@
         <ol class="breadcrumb__list">
           <li><a class="breadcrumb__link" href="../index.html">Home</a></li>
           <img src="../icons/chevron_right_grey.png" alt="">
+          <li><a class="breadcrumb__link" href="./trip.html">Book a Trip</a></li>
+          <img src="../icons/chevron_right_grey.png" alt="">
           <li><span class="breadcrumb__current" aria-current="page">Search Results</span></li>
         </ol>
       </nav>
@@ -62,10 +64,12 @@
       <div class="results__heading">
         <div>
           <h1 class="results__title">Search Results</h1>
-          <p class="results__summary">
-            <span class="results__route">Lagos  <img src="../icons/arrow_right_grey.png" alt="to" class="icon icon--sm display"> Abuja</span>
+          <p class="results__summary" id="search-summary">
+            <span class="results__route"><span id="summary-from">Lagos</span> <img src="../icons/arrow_right_grey.png" alt="to" class="icon icon--sm display"> <span id="summary-to">Abuja</span></span>
             <span class="results__dot" aria-hidden="true">&bull;</span>
-            <span class="results__date">Thu, 24 Apr</span>
+            <span class="results__date" id="summary-date">Select a date</span>
+            <span class="results__dot" aria-hidden="true">&bull;</span>
+            <span class="results__date" id="summary-passengers">1 passenger</span>
           </p>
         </div>
 
@@ -124,7 +128,11 @@
             <fieldset class="filters__group">
               <legend class="filters__legend">Bus Type</legend>
               <label class="filters__option">
-                <input type="radio" name="bus-type" value="express" checked>
+                <input type="radio" name="bus-type" value="all" checked>
+                <span>All types</span>
+              </label>
+              <label class="filters__option">
+                <input type="radio" name="bus-type" value="express">
                 <span>Express</span>
               </label>
               <label class="filters__option">
@@ -142,113 +150,11 @@
         </aside>
 
         <section class="trips" aria-label="Available trips">
-          <ul class="trips__list" data-trips>
-
-            <li class="trip" data-price="15000" data-time="morning" data-bus-type="express" data-departure="420" data-rating="4.6">
-              <div class="trip__media">
-                <img src="../img/passenger_bus.png" alt="GlideLine express bus" class="trip__image">
-              </div>
-
-              <div class="trip__body">
-                <h3 class="trip__operator">ABC Transport</h3>
-                <p class="trip__rating">
-                  <span class="stars" aria-label="Rated 4 out of 5">
-                    <img src="../icons/Star.png" alt="" class="stars__icon">
-                    <img src="../icons/Star.png" alt="" class="stars__icon">
-                    <img src="../icons/Star.png" alt="" class="stars__icon">
-                    <img src="../icons/Star.png" alt="" class="stars__icon">
-                    <img src="../icons/Star.png" alt="" class="stars__icon stars__icon--empty">
-                  </span>
-                  <span class="trip__score">46</span>
-                  <span class="trip__reviews">(2.5k reviews)</span>
-                </p>
-                <p class="trip__time">7:00 AM &ndash; 10:00 PM</p>
-              </div>
-
-              <div class="trip__action">
-                <p class="trip__price">&#8358;15,000</p>
-                <a class="button button--primary trip__cta" href="./details.html">
-                  Select Seats
-                  <img src="../icons/arrow_right_white.png" alt="" class="icon icon--sm">
-                </a>
-              </div>
-
-              <a class="trip__chevron" href="./details.html" aria-label="View ABC Transport trips">
-                <img src="../icons/chevron_right.png" alt="" class="icon icon--sm">
-              </a>
-            </li>
-
-            <li class="trip" data-price="16000" data-time="morning" data-bus-type="express" data-departure="480" data-rating="4.6">
-              <div class="trip__media">
-                <img src="../img/passenger_bus.png" alt="GlideLine express bus" class="trip__image">
-              </div>
-
-              <div class="trip__body">
-                <h3 class="trip__operator">Peace Mass Transit</h3>
-                <p class="trip__rating">
-                  <span class="stars" aria-label="Rated 4 out of 5">
-                    <img src="../icons/Star.png" alt="" class="stars__icon">
-                    <img src="../icons/Star.png" alt="" class="stars__icon">
-                    <img src="../icons/Star.png" alt="" class="stars__icon">
-                    <img src="../icons/Star.png" alt="" class="stars__icon">
-                    <img src="../icons/Star.png" alt="" class="stars__icon stars__icon--empty">
-                  </span>
-                  <span class="trip__score">46</span>
-                  <span class="trip__reviews">(1.5k reviews)</span>
-                </p>
-                <p class="trip__time">8:00 AM &ndash; 2:00 PM</p>
-              </div>
-
-              <div class="trip__action">
-                <p class="trip__price">&#8358;16,000</p>
-                <a class="button button--primary trip__cta" href="./details.html">
-                  Select Seats
-                  <img src="../icons/arrow_right_white.png" alt="" class="icon icon--sm">
-                </a>
-              </div>
-
-              <a class="trip__chevron" href="./details.html" aria-label="View Peace Mass Transit trips">
-                <img src="../icons/chevron_right.png" alt="" class="icon icon--sm">
-              </a>
-            </li>
-
-            <li class="trip" data-price="17000" data-time="morning" data-bus-type="express" data-departure="540" data-rating="4.7">
-              <div class="trip__media">
-                <img src="../img/passenger_bus.png" alt="GlideLine express bus" class="trip__image">
-              </div>
-
-              <div class="trip__body">
-                <h3 class="trip__operator">God is Good Motors</h3>
-                <p class="trip__rating">
-                  <span class="stars" aria-label="Rated 4 out of 5">
-                    <img src="../icons/Star.png" alt="" class="stars__icon">
-                    <img src="../icons/Star.png" alt="" class="stars__icon">
-                    <img src="../icons/Star.png" alt="" class="stars__icon">
-                    <img src="../icons/Star.png" alt="" class="stars__icon">
-                    <img src="../icons/Star.png" alt="" class="stars__icon stars__icon--empty">
-                  </span>
-                  <span class="trip__score">47</span>
-                  <span class="trip__reviews">(1.2k reviews)</span>
-                </p>
-                <p class="trip__time">9:00 AM &ndash; 3:00 PM</p>
-              </div>
-
-              <div class="trip__action">
-                <p class="trip__price">&#8358;17,000</p>
-                <a class="button button--primary trip__cta" href="./details.html">
-                  Select Seats
-                  <img src="../icons/arrow_right_white.png" alt="" class="icon icon--sm">
-                </a>
-              </div>
-
-              <a class="trip__chevron" href="./details.html" aria-label="View God is Good Motors trips">
-                <img src="../icons/chevron_right.png" alt="" class="icon icon--sm">
-              </a>
-            </li>
-
+          <ul class="trips__list" data-trips id="trips-list">
+            <!-- Rendered by js/search.js -->
           </ul>
 
-          <p class="trips__empty" data-empty hidden>
+          <p class="trips__empty" data-empty hidden id="trips-empty">
             No trips match your filters. Try adjusting the price range or departure time.
           </p>
         </section>
@@ -258,12 +164,13 @@
 
   <footer class="site-footer">
     <nav class="site-footer__nav" aria-label="Footer navigation">
-      <a href="../index.html">Home</a><a href="./trip.html">Book a trip</a>
-      <a href="./bookings.html">Bookings</a><a href="./track-journey.html">Track Journey</a>
+      <a href="../index.html">Home</a><a href="./trip.html">Book a Trip</a>
+      <a href="./bookings.html">My Bookings</a><a href="./track-journey.html">Track Journey</a>
       <a href="./help-support.html">Help &amp; Support</a>
     </nav>
   </footer>
 
+  <script src="../js/app.js" defer></script>
   <script src="../js/search.js" defer></script>
 
 </body>

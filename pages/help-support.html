@@ -3,16 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Help &amp; Support – GlideLine</title>
+  <title>Help & Support - GlideLine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/help-support.css">
   <link rel="icon" type="image/png" href="../icons/logo.png">
 </head>
-
 <body>
-
   <header class="site-header">
     <a class="brand" href="../index.html" aria-label="GlideLine home">
       <div class="placeholder placeholder--logo" role="img" aria-label="GlideLine logo"></div>
@@ -21,44 +19,119 @@
         <span class="brand__tagline">Book. Pay. Track.</span>
       </div>
     </a>
-
     <nav class="main-nav" aria-label="Main navigation">
       <ul class="main-nav__list">
         <li><a class="main-nav__link" href="../index.html">Home</a></li>
-        <li><a class="main-nav__link" href="./trip.html">Book a trip</a></li>
+        <li><a class="main-nav__link" href="./trip.html">Book a Trip</a></li>
         <li><a class="main-nav__link" href="./track-journey.html">Track Journey</a></li>
-        <li><a class="main-nav__link main-nav__link--active" href="./help-support.html" aria-current="page">Help &amp; Support</a></li>
+        <li><a class="main-nav__link main-nav__link--active" aria-current="page" href="./help-support.html">Help & Support</a></li>
         <li><a class="main-nav__link" href="./operator-dashboard.html">Operator Dashboard</a></li>
       </ul>
     </nav>
-
     <div class="site-header__actions">
-      <button type="button" class="icon-button" aria-label="Notifications (you have new notifications)">
+      <button type="button" class="icon-button" aria-label="Notifications">
         <img src="../icons/bell.svg" alt="" class="icon icon--md">
         <span class="icon-button__dot" aria-hidden="true"></span>
       </button>
-
-      <button type="button" class="user-menu">
-        <span class="user-menu__avatar">
-          <img src="../icons/profile_white.svg" alt="" class="icon">
-        </span>
-        <span class="user-menu__name">Cindy</span>
+      <a class="user-menu" href="./bookings.html" aria-label="My bookings">
+        <span class="user-menu__avatar"><img src="../icons/profile_white.svg" alt="" class="icon"></span>
+        <span class="user-menu__name" data-user-name>Guest</span>
         <img src="../icons/chevron_down.png" alt="" class="icon icon--sm">
-      </button>
+      </a>
     </div>
   </header>
-
   <main class="page-main">
-    <!-- Help and support content -->
-  </main>
+    <section class="page-hero">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <img src="../icons/chevron_right_grey.png" alt="" class="breadcrumb__sep">
+          <span aria-current="page">Help &amp; Support</span>
+        </nav>
+        <p class="page-hero__eyebrow">We're here to help</p>
+        <h1 class="page-hero__title">Help &amp; Support</h1>
+        <p class="page-hero__sub">Need help with a booking, payment, or your trip· Reach out through any of the channels below.</p>
+      </div>
+    </section>
 
+    <section class="section">
+      <div class="section__inner">
+        <div class="support-layout">
+          <div class="support-cards">
+            <article class="card support-card">
+              <div class="card__body support-card__body">
+                <div class="support-card__icon"><img src="../icons/basil_phone-solid.png" alt=""></div>
+                <h2 class="support-card__title">Call Us</h2>
+                <p class="support-card__text">Speak with our support team for quick assistance.</p>
+                <p class="support-card__detail" id="support-phone-display">+234 800 000 0000</p>
+                <button type="button" class="btn btn--primary btn--sm js-support-action" data-action="phone">Call Now</button>
+              </div>
+            </article>
+
+            <article class="card support-card">
+              <div class="card__body support-card__body">
+                <div class="support-card__icon"><img src="../icons/bi_chat-dots-fill.png" alt=""></div>
+                <h2 class="support-card__title">Email Support</h2>
+                <p class="support-card__text">Send us an email and we'll get back to you.</p>
+                <p class="support-card__detail" id="support-email-display">support@glidelinetransit.com</p>
+                <button type="button" class="btn btn--primary btn--sm js-support-action" data-action="email">Send Email</button>
+              </div>
+            </article>
+
+            <article class="card support-card">
+              <div class="card__body support-card__body">
+                <div class="support-card__icon"><img src="../icons/Group.png" alt=""></div>
+                <h2 class="support-card__title">WhatsApp</h2>
+                <p class="support-card__text">Chat with us on WhatsApp for fast support.</p>
+                <p class="support-card__detail" id="support-whatsapp-display">+234 800 000 0000</p>
+                <button type="button" class="btn btn--primary btn--sm js-support-action" data-action="whatsapp">Open WhatsApp</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="support-faq card">
+            <div class="card__body">
+              <h2 class="card-section-title">Frequently Asked Questions</h2>
+              <div class="faq-list">
+                <details class="faq-item">
+                  <summary class="faq-item__question">How do I book a trip?</summary>
+                  <div class="faq-item__answer">Go to Book a Trip, choose your departure city, destination, travel date, and number of passengers. Select an available bus, pick your seat(s), enter passenger details, and confirm your booking on the payment page.</div>
+                </details>
+                <details class="faq-item">
+                  <summary class="faq-item__question">Can I track my journey?</summary>
+                  <div class="faq-item__answer">Yes. Open Track Journey and enter your Trip ID, or go to My Bookings and click "Track Bus" for the booking you want to follow. The tracking status shown is a frontend demonstration based on the scheduled trip time.</div>
+                </details>
+                <details class="faq-item">
+                  <summary class="faq-item__question">Where can I find my ticket?</summary>
+                  <div class="faq-item__answer">After a successful booking, your ticket is saved in My Bookings. Open My Bookings and click "View Ticket" to see the full ticket details.</div>
+                </details>
+                <details class="faq-item">
+                  <summary class="faq-item__question">Is payment real on this website?</summary>
+                  <div class="faq-item__answer">No. This is a frontend-only demonstration. The payment step simulates a booking confirmation and does not process real payments or connect to a payment gateway.</div>
+                </details>
+                <details class="faq-item">
+                  <summary class="faq-item__question">What should I bring to the terminal?</summary>
+                  <div class="faq-item__answer">Bring a valid ID and your Trip ID or booking reference. Arrive at least 30 minutes before departure.</div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="form-error" id="support-note" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
   <footer class="site-footer">
     <nav class="site-footer__nav" aria-label="Footer navigation">
-      <a href="../index.html">Home</a><a href="./trip.html">Book a trip</a>
-      <a href="./bookings.html">Bookings</a><a href="./track-journey.html">Track Journey</a>
-      <a href="./help-support.html" aria-current="page">Help &amp; Support</a>
+      <a href="../index.html">Home</a>
+      <a href="./trip.html">Book a Trip</a>
+      <a href="./bookings.html">My Bookings</a>
+      <a href="./track-journey.html">Track Journey</a>
+      <a href="./help-support.html">Help &amp; Support</a>
     </nav>
   </footer>
-
+  <script src="../js/app.js" defer></script>
+  <script src="../js/help-support.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticket Details - GlideLine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/ticket.css">
+  <link rel="icon" type="image/png" href="../icons/logo.png">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="GlideLine home">
+      <div class="placeholder placeholder--logo" role="img" aria-label="GlideLine logo"></div>
+      <div class="brand__text">
+        <span class="brand__name">GlideLine</span>
+        <span class="brand__tagline">Book. Pay. Track.</span>
+      </div>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul class="main-nav__list">
+        <li><a class="main-nav__link" href="../index.html">Home</a></li>
+        <li><a class="main-nav__link" href="./trip.html">Book a Trip</a></li>
+        <li><a class="main-nav__link" href="./track-journey.html">Track Journey</a></li>
+        <li><a class="main-nav__link" href="./help-support.html">Help & Support</a></li>
+        <li><a class="main-nav__link" href="./operator-dashboard.html">Operator Dashboard</a></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <button type="button" class="icon-button" aria-label="Notifications">
+        <img src="../icons/bell.svg" alt="" class="icon icon--md">
+        <span class="icon-button__dot" aria-hidden="true"></span>
+      </button>
+      <a class="user-menu" href="./bookings.html" aria-label="My bookings">
+        <span class="user-menu__avatar"><img src="../icons/profile_white.svg" alt="" class="icon"></span>
+        <span class="user-menu__name" data-user-name>Guest</span>
+        <img src="../icons/chevron_down.png" alt="" class="icon icon--sm">
+      </a>
+    </div>
+  </header>
+  <main class="page-main">
+    <section class="page-hero">
+      <div class="page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <img src="../icons/chevron_right_grey.png" alt="" class="breadcrumb__sep">
+          <a href="./bookings.html">My Bookings</a>
+          <img src="../icons/chevron_right_grey.png" alt="" class="breadcrumb__sep">
+          <span aria-current="page">Ticket Details</span>
+        </nav>
+        <p class="page-hero__eyebrow">Your ticket</p>
+        <h1 class="page-hero__title">Ticket Details</h1>
+        <p class="page-hero__sub">This ticket shows the saved details for the selected booking.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__inner">
+        <div class="ticket-layout">
+          <article class="card ticket-card" id="ticket-card">
+            <div class="ticket-card__header">
+              <div>
+                <p class="ticket-card__brand">GlideLine Transit</p>
+                <p class="ticket-card__ref">Booking Reference: <strong id="ticket-ref">—</strong></p>
+              </div>
+              <div class="ticket-card__status-wrap">
+                <span class="status-pill status--confirmed" id="ticket-status">Confirmed</span>
+              </div>
+            </div>
+            <div class="card__body">
+              <div class="ticket-grid">
+                <div class="ticket-block">
+                  <h2 class="ticket-block__title">Booking Information</h2>
+                  <div class="info-list">
+                    <div class="info-row"><span class="info-row__label">Trip ID</span><span class="info-row__value" id="ticket-trip-id">—</span></div>
+                    <div class="info-row"><span class="info-row__label">Booking Status</span><span class="info-row__value" id="ticket-booking-status">—</span></div>
+                    <div class="info-row"><span class="info-row__label">Booked On</span><span class="info-row__value" id="ticket-booked-on">—</span></div>
+                  </div>
+                </div>
+                <div class="ticket-block">
+                  <h2 class="ticket-block__title">Passenger Information</h2>
+                  <div class="info-list">
+                    <div class="info-row"><span class="info-row__label">Full Name</span><span class="info-row__value" id="ticket-name">—</span></div>
+                    <div class="info-row"><span class="info-row__label">Email</span><span class="info-row__value" id="ticket-email">—</span></div>
+                    <div class="info-row"><span class="info-row__label">Phone</span><span class="info-row__value" id="ticket-phone">—</span></div>
+                    <div class="info-row"><span class="info-row__label">Next of Kin</span><span class="info-row__value" id="ticket-nok">—</span></div>
+                  </div>
+                </div>
+                <div class="ticket-block">
+                  <h2 class="ticket-block__title">Journey Information</h2>
+                  <div class="info-list">
+                    <div class="info-row"><span class="info-row__label">From</span><span class="info-row__value" id="ticket-from">—</span></div>
+                    <div class="info-row"><span class="info-row__label">To</span><span class="info-row__value" id="ticket-to">—</span></div>
+                    <div class="info-row"><span class="info-row__label">Departure Date</span><span class="info-row__value" id="ticket-date">—</span></div>
+                    <div class="info-row"><span class="info-row__label">Departure Time</span><span class="info-row__value" id="ticket-departure">—</span></div>
+                    <div class="info-row"><span class="info-row__label">Arrival Time</span><span class="info-row__value" id="ticket-arrival">—</span></div>
+                    <div class="info-row"><span class="info-row__label">Duration</span><span class="info-row__value" id="ticket-duration">—</span></div>
+                    <div class="info-row"><span class="info-row__label">Route ID</span><span class="info-row__value" id="ticket-route-id">—</span></div>
+                  </div>
+                </div>
+                <div class="ticket-block">
+                  <h2 class="ticket-block__title">Bus & Payment</h2>
+                  <div class="info-list">
+                    <div class="info-row"><span class="info-row__label">Bus Operator</span><span class="info-row__value" id="ticket-operator">—</span></div>
+                    <div class="info-row"><span class="info-row__label">Vehicle</span><span class="info-row__value" id="ticket-vehicle">—</span></div>
+                    <div class="info-row"><span class="info-row__label">Vehicle ID / Reg</span><span class="info-row__value" id="ticket-reg">—</span></div>
+                    <div class="info-row"><span class="info-row__label">Bus Type</span><span class="info-row__value" id="ticket-bus-type">—</span></div>
+                    <div class="info-row"><span class="info-row__label">Seat Number(s)</span><span class="info-row__value" id="ticket-seats">—</span></div>
+                    <div class="info-row"><span class="info-row__label">Payment Method</span><span class="info-row__value" id="ticket-payment">—</span></div>
+                    <div class="info-row"><span class="info-row__label">Payment Status</span><span class="info-row__value" id="ticket-payment-status">—</span></div>
+                    <div class="info-row"><span class="info-row__label">Total Amount</span><span class="info-row__value" id="ticket-total">—</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ticket-card__footer">
+              <p class="ticket-card__note">Please arrive at the terminal at least 30 minutes before departure with a valid ID.</p>
+              <div class="ticket-card__actions">
+                <a class="btn btn--ghost" href="./bookings.html">Back to My Bookings</a>
+                <button type="button" class="btn btn--outline" id="print-ticket">Print Ticket</button>
+                <a class="btn btn--primary" id="track-this-trip" href="./track-journey.html">Track Journey</a>
+              </div>
+            </div>
+          </article>
+          <div class="empty-state card" id="ticket-empty" hidden>
+            <p class="empty-state__title">Ticket not found</p>
+            <p>We couldn't find this booking. Please open a ticket from My Bookings.</p>
+            <a class="btn btn--primary" href="./bookings.html">Go to My Bookings</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <nav class="site-footer__nav" aria-label="Footer navigation">
+      <a href="../index.html">Home</a>
+      <a href="./trip.html">Book a Trip</a>
+      <a href="./bookings.html">My Bookings</a>
+      <a href="./track-journey.html">Track Journey</a>
+      <a href="./help-support.html">Help &amp; Support</a>
+    </nav>
+  </footer>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/ticket.js" defer></script>
+</body>
+</html>

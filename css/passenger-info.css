@@ -1,5 +1,8 @@
-/* === Passenger Information page === */
-/* Shared navbar/footer styles live in shared.css. */
 @import url("./shared.css");
-
-/* Page-specific styles for the passenger information content go here. */
+.checkout-layout { display:grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, .9fr); gap:1.5rem; align-items:start; }
+.card-section-title { font: 700 1.35rem/1.8rem var(--font-family); color: var(--color-navy); margin-bottom:1rem; }
+.confirm-check { margin-top: 1.25rem; padding: 1rem; background:#f7faff; border:1px solid #dbe7f5; border-radius:.75rem; }
+.form-actions { display:flex; justify-content:flex-end; gap:.75rem; margin-top:1.25rem; flex-wrap:wrap; }
+.booking-summary__title { font: 700 1.35rem/1.8rem var(--font-family); color: var(--color-navy); margin-bottom:.75rem; }
+@media (max-width: 960px){ .checkout-layout{ grid-template-columns:1fr; } }
+@media (max-width: 640px){ .form-actions{ flex-direction:column-reverse; } .form-actions .btn{ width:100%; } }

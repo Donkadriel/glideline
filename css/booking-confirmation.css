@@ -1,5 +1,13 @@
-/* === Booking Confirmation page === */
-/* Shared navbar/footer styles live in shared.css. */
-@import url("./shared.css");
-
-/* Page-specific styles for the booking confirmation content go here. */
+﻿@import url("./shared.css");
+.confirm-layout { max-width: 72rem; margin: 0 auto; }
+.confirm-success { text-align:center; padding: .5rem 0 1.5rem; border-bottom:1px solid #e3edf9; margin-bottom:1.5rem; }
+.confirm-success__icon { width:3.5rem; height:3.5rem; margin:0 auto .75rem; border-radius:50%; background:#e8f7ee; color:#1f9d55; display:grid; place-items:center; font-size:1.75rem; font-weight:700; }
+.confirm-success__eyebrow { font: var(--font-caption); color:#1f9d55; text-transform:uppercase; letter-spacing:.06em; margin-bottom:.35rem; }
+.confirm-success__title { font: 700 2rem/2.6rem var(--font-family); color: var(--color-navy); margin-bottom:.5rem; }
+.confirm-success__sub { font: var(--font-small); color: var(--color-grey-text); max-width: 42rem; margin:0 auto; }
+.confirm-grid { display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:1rem; }
+.confirm-block { padding:1rem; background:#fbfdff; border:1px solid #e3edf9; border-radius:.9rem; }
+.confirm-block__title { font: 700 1rem/1.4rem var(--font-family); color: var(--color-navy); margin-bottom:.75rem; }
+.confirm-block--total .info-total { margin-top:1rem; }
+.confirm-actions { display:flex; justify-content:center; gap:.75rem; margin-top:1.5rem; flex-wrap:wrap; }
+@media (max-width: 800px){ .confirm-grid{ grid-template-columns:1fr; } .confirm-success__title{ font-size:1.6rem; line-height:2.1rem; } }

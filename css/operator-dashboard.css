@@ -1,3 +1,19 @@
-/* Operator Dashboard page */
-/* Shared navbar/footer styles live in shared.css. */
-@import url("./shared.css");
+﻿@import url("./shared.css");
+.dashboard-layout { display:grid; grid-template-columns: 260px minmax(0,1fr); gap:1.5rem; align-items:start; }
+.dashboard-sidebar__label { font: var(--font-caption); color: var(--color-grey-text); text-transform:uppercase; letter-spacing:.06em; margin-bottom:.75rem; }
+.dashboard-sidebar__nav { display:flex; flex-direction:column; gap:.35rem; }
+.dashboard-sidebar__link { display:flex; align-items:center; gap:.75rem; padding:.8rem .9rem; border-radius:.75rem; color: var(--color-navy); font: 500 .95rem/1.4rem var(--font-family); }
+.dashboard-sidebar__link img { width:1.1rem; height:1.1rem; object-fit:contain; }
+.dashboard-sidebar__link--active { background:#edf5fd; color: var(--color-blue); font-weight:700; }
+.dashboard-sidebar__link--disabled { opacity:.55; cursor:default; }
+.dashboard-sidebar__note { margin-top:1rem; font: var(--font-caption); color: var(--color-grey-text); }
+.stats-grid { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:1rem; margin-bottom:1.25rem; }
+.stat-card__label { font: var(--font-caption); color: var(--color-grey-text); margin-bottom:.35rem; }
+.stat-card__value { font: 700 1.8rem/2.2rem var(--font-family); color: var(--color-navy); }
+.stat-card__note { font: var(--font-caption); color: var(--color-grey-text); margin-top:.35rem; }
+.dashboard-main .table-wrap table { width:100%; border-collapse:collapse; min-width: 640px; }
+.dashboard-main th, .dashboard-main td { padding: .9rem .75rem; text-align:left; border-bottom:1px solid #e6eef8; font: var(--font-small); }
+.dashboard-main th { color: var(--color-grey-text); font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; }
+@media (max-width: 1100px){ .stats-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 900px){ .dashboard-layout{ grid-template-columns:1fr; } }
+@media (max-width: 560px){ .stats-grid{ grid-template-columns:1fr; } }
