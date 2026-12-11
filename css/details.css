@@ -1,4 +1,4 @@
-@import url("./shared.css");
+﻿@import url("./shared.css");
 
 .bus-layout { display:grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, .9fr); gap: 1.5rem; align-items:start; }
 .bus-layout__main { display:flex; flex-direction:column; gap:1.25rem; }
@@ -29,8 +29,8 @@
 .seat-grid { display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem 1rem; }
 .seat { min-height:3.25rem; border-radius:.65rem; border:1px solid #9fb7d3; background:#fff; color: var(--color-navy); font: 700 .95rem/1.2rem var(--font-family); cursor:pointer; transition: all .15s ease; }
 .seat:hover:not(:disabled) { border-color: var(--color-blue); background:#eef6fd; }
-.seat--selected { background: var(--color-blue); color:#fff; border-color: var(--color-blue); }
-.seat--occupied, .seat:disabled { background:#d7dde5; color:#6b7785; border-color:#b8c2ce; cursor:not-allowed; }
+.seat--selected, .seat.is-selected { background: var(--color-blue); color:#fff; border-color: var(--color-blue); }
+.seat--occupied, .seat.is-occupied, .seat:disabled { background:#d7dde5; color:#6b7785; border-color:#b8c2ce; cursor:not-allowed; }
 .seat:nth-child(4n+2) { margin-right: 1.25rem; }
 .seat:nth-child(4n+3) { margin-left: 1.25rem; }
 
@@ -47,3 +47,4 @@
   .trip-summary-card__price{ text-align:left; }
   .bus-frame{ padding: .9rem; }
 }
+

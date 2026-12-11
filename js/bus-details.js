@@ -37,12 +37,13 @@
     selectedSeats: Array.isArray(draft && draft.selectedSeats) ? draft.selectedSeats.slice() : []
   }, trip);
 
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];}); }
   function fmtSeats(arr){ return arr.length ? arr.join(', ') : 'None'; }
 
   function renderSummary(){
     const routeLabel = state.from + ' -> ' + state.to;
     document.getElementById('bus-operator').textContent = state.operator || '-';
-    document.getElementById('bus-route').textContent = routeLabel;
+    document.getElementById('bus-route').innerHTML = esc(state.from) + ' <img src="../icons/arrorw-right.png" alt="to" class="inline-arrow"> ' + esc(state.to);
     document.getElementById('bus-meta').textContent = G.formatDateLong(state.date) + ' | ' + state.departureTime + ' - ' + state.arrivalTime + ' | ' + state.passengers + ' passenger' + (Number(state.passengers)===1?'':'s');
     document.getElementById('bus-price').textContent = G.formatNaira(state.pricePerSeat);
     document.getElementById('bus-subtitle').textContent = 'Review the trip details for ' + routeLabel + ' and choose your preferred seats.';

@@ -1,4 +1,4 @@
-/* === Reset === */
+﻿/* === Reset === */
 *,
 *::before,
 *::after {
@@ -430,15 +430,6 @@ body {
   aspect-ratio: 27 / 10;
  
 }
-.route-card__image_1{
-   background-image: url(../img/city_waterfront.png);
-}
-.route-card__image_2{
-   background-image: url(../img/city.png);
-}
-.route-card__image_3{
-   background-image: url(../img/city_landscape.png);
-}
 .route-card__body {
   display: flex;
   flex: 1;
@@ -677,3 +668,4 @@ body {
 @media (max-width: 700px) {
   .search { grid-template-columns: 1fr; }
 }
+

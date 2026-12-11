@@ -315,6 +315,20 @@ function initSearch(form) {
     updatePassengers();
   });
 
+  // Prefill from saved search (frontend-only continuity)
+  const savedSearch = (window.Glideline && window.Glideline.getSearch && window.Glideline.getSearch()) || null;
+  if (savedSearch) {
+    if (savedSearch.from) selectCity(fromField, savedSearch.from);
+    if (savedSearch.to) selectCity(toField, savedSearch.to);
+    if (savedSearch.date) {
+      dateInput.value = savedSearch.date;
+      setFieldValue(dateField, formatDate(savedSearch.date));
+    }
+    if (savedSearch.passengers) {
+      passengerCount = Math.min(MAX_PASSENGERS, Math.max(1, Number(savedSearch.passengers) || 1));
+    }
+  }
+
   updatePassengers();
 
   /* ---------- Open/close + keyboard ---------- */
